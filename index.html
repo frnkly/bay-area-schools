@@ -47,7 +47,7 @@ a{color:var(--sky)}
 <script>
 // A small stand-in for the dashboard runtime: shared state, derived tables, and redraws.
 {
-  const DEFAULTS = { w_blk: 2, w_bsc: 1, w_sc: 1, w_div: 1, area: 'all', kind: 'all', school: '', sort: 'rank', dir: 'asc' };
+  const DEFAULTS = { w_blk: 2, w_bsc: 1, w_sc: 1, w_div: 1, area: 'all', kind: 'all', school: '', sort: 'rank', dir: 'asc', q: '', t_blk: '', t_bsc: '', t_sc: '', t_div: '' };
   let params = { ...DEFAULTS };
   const src = { schools: { status: 'loading', data: [] }, basemap: { status: 'loading', data: null } };
   const calcs = {}, draws = {}, listeners = [];
@@ -157,6 +157,19 @@ a{color:var(--sky)}
 .sd table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
 .sd thead th { position: sticky; top: 0; background: var(--color-panel); text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); font-size: 12px; padding: 8px 10px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; z-index: 1; }
 .sd thead th.num, .sd td.num { text-align: right; }
+.sd #ranking th, .sd #ranking td { text-align: center; }
+.sd #ranking th[data-field="name"], .sd #ranking td.name { text-align: left; }
+.sd .tfilters { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; margin: 4px 0 14px; }
+.sd .tfilters .tsearch { flex: 1 1 220px; }
+.sd .tfilters input[type=search], .sd .tfilters input[type=number] { font: inherit; font-size: 16px; color: var(--color-fg); background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: 10px; padding: 9px 12px; min-height: 44px; width: 100%; }
+.sd .tfilters .tmin { flex: 0 1 150px; }
+.sd .tfilters .unit { position: relative; display: block; }
+.sd .tfilters .unit i { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-style: normal; color: var(--color-fg-muted); pointer-events: none; }
+.sd .tfilters .unit input { padding-right: 28px; }
+.sd .tfilters input:focus-visible { outline: 2px solid var(--sun, currentColor); outline-offset: 1px; }
+.sd #ranking .colhl { background: var(--color-bg); }
+.sd #ranking thead th.colhl { color: var(--color-fg); }
+.sd #ranking tbody tr:hover td.colhl { background: rgba(143,211,255,.14); }
 .sd thead th button { all: unset; cursor: pointer; }
 .sd thead th button:hover { color: var(--color-fg); }
 .sd thead th[aria-sort="descending"] button::after { content: " ↓"; } .sd thead th[aria-sort="ascending"] button::after { content: " ↑"; }
@@ -235,7 +248,18 @@ a{color:var(--sky)}
 
   <section class="card" id="ranking" data-embeddable>
     <h2>All schools, ranked</h2>
-    <p class="sub">Ranked by your slider setting among public and charter schools in this area. Tap a column to sort, a row to see the school.</p>
+    <p class="sub">Ranked by your slider settings among public and charter schools in this area. Tap a column to sort, a row to see the school.</p>
+    <div class="tfilters" role="search" aria-label="Search and filter the table">
+      <label class="ctl tsearch"><span>Search</span><input type="search" id="t-q" placeholder="School or city" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></label>
+      <label class="ctl"><span>Type</span>
+        <select class="dash-select" id="t-kind"><option value="all">All types</option><option value="Public">District public</option><option value="Charter">Charter</option></select>
+      </label>
+      <label class="ctl tmin"><span>Min. Black students</span><span class="unit"><input type="number" id="t-blk" data-t="t_blk" min="0" max="100" step="1" inputmode="numeric" placeholder="Any"><i>%</i></span></label>
+      <label class="ctl tmin"><span>Min. Black students’ scores</span><span class="unit"><input type="number" id="t-bsc" data-t="t_bsc" min="0" max="100" step="1" inputmode="numeric" placeholder="Any"><i>%</i></span></label>
+      <label class="ctl tmin"><span>Min. scores</span><span class="unit"><input type="number" id="t-sc" data-t="t_sc" min="0" max="100" step="1" inputmode="numeric" placeholder="Any"><i>%</i></span></label>
+      <label class="ctl tmin"><span>Min. diversity (0–1)</span><span class="unit"><input type="number" id="t-div" data-t="t_div" min="0" max="1" step="0.05" inputmode="decimal" placeholder="Any"></span></label>
+      <button class="btn" id="t-clear" type="button">Clear</button>
+    </div>
     <div class="tablewrap">
       <table data-source="ranked" data-row-key="id" aria-label="Ranked schools">
         <thead><tr>
@@ -298,7 +322,7 @@ window.SD = (() => {
   const pct = d3.format('.0%');
   const KIND = { Public: 0, Charter: 1, Private: 2 };
   const color = (k) => dash.colors[KIND[k] ?? 0];
-  const P = () => Object.assign({ w_blk: 2, w_bsc: 1, w_sc: 1, w_div: 1, area: 'all', kind: 'all', school: '', sort: 'rank', dir: 'asc' }, dash.params());
+  const P = () => Object.assign({ w_blk: 2, w_bsc: 1, w_sc: 1, w_div: 1, area: 'all', kind: 'all', school: '', sort: 'rank', dir: 'asc', q: '', t_blk: '', t_bsc: '', t_sc: '', t_div: '' }, dash.params());
   const visible = (rows) => {
     const p = P();
     return rows.filter((r) => (p.area === 'all' || r.nearest === p.area)
@@ -313,7 +337,41 @@ window.SD = (() => {
     if (text !== undefined) e.textContent = text;
     return e;
   };
-  return { pct, color, P, visible, num, safeUrl, select, el };
+  // Search that forgives a letter or two: each word you type must match the start of, or sit inside, a word in the school's name, city or district.
+  const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const lev = (a, b, max) => {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i]; let best = i;
+      for (let j = 1; j <= b.length; j++) { cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); best = Math.min(best, cur[j]); }
+      if (best > max) return max + 1; prev = cur;
+    }
+    return prev[b.length];
+  };
+  const tokMatch = (t, words) => {
+    const k = t.length <= 3 ? 0 : t.length <= 5 ? 1 : 2;
+    return words.some((w) => w.startsWith(t) || (t.length >= 3 && w.includes(t))
+      || (k && [0, 1, 2].some((d) => { const n = t.length + d; return (d === 0 || w.length >= n) && lev(t, w.slice(0, n), k) <= k; }) || (k && lev(t, w, k) <= k)));
+  };
+  const wordCache = new Map();
+  const matches = (r, q) => {
+    const toks = norm(q).split(' ').filter(Boolean); if (!toks.length) return true;
+    let words = wordCache.get(r.id);
+    if (!words) { words = norm(`${r.name} ${r.city} ${r.district || ''}`).split(' ').filter(Boolean); wordCache.set(r.id, words); }
+    return toks.every((t) => tokMatch(t, words));
+  };
+  const has = (v) => v !== '' && v !== null && v !== undefined && !Number.isNaN(+v);
+  const tableRows = (rows) => {
+    const p = P();
+    return rows.filter((r) => r.kind !== 'Private'
+      && (!has(p.t_blk) || (+r.pct_black || 0) * 100 >= +p.t_blk)
+      && (!has(p.t_bsc) || (r.score_black != null && r.score_black * 100 >= +p.t_bsc))
+      && (!has(p.t_sc) || (r.academic != null && r.academic * 100 >= +p.t_sc))
+      && (!has(p.t_div) || (r.diversity != null && r.diversity >= +p.t_div))
+      && matches(r, p.q));
+  };
+  return { pct, color, P, visible, num, safeUrl, select, el, tableRows, has };
 })();
 
 // Plain-language explanations shown on hover (or tap on a phone).
@@ -440,14 +498,31 @@ dash.calc('summary', {
   const sync = () => {
     const p = SD.P();
     document.querySelectorAll('#f-area').forEach((e) => { e.value = p.area; });
-    document.querySelectorAll('#f-kind').forEach((e) => { e.value = p.kind; });
+    document.querySelectorAll('#f-kind, #t-kind').forEach((e) => { e.value = p.kind; if (e.id === 't-kind' && e.value !== p.kind) e.value = 'all'; });
+    document.querySelectorAll('#t-q').forEach((e) => { if (document.activeElement !== e) e.value = p.q || ''; });
+    document.querySelectorAll('[data-t]').forEach((e) => { if (document.activeElement !== e) e.value = SD.has(p[e.dataset.t]) ? p[e.dataset.t] : ''; });
     document.querySelectorAll('[data-w]').forEach((e) => { if (document.activeElement !== e) e.value = p[e.dataset.w]; });
     document.querySelectorAll('#ranking th[data-sort]').forEach((th) => {
       th.setAttribute('aria-sort', th.dataset.sort === p.sort ? (p.dir === 'desc' ? 'descending' : 'ascending') : 'none');
     });
   };
   document.querySelectorAll('#f-area').forEach((e) => e.addEventListener('change', () => dash.setParams({ area: e.value })));
-  document.querySelectorAll('#f-kind').forEach((e) => e.addEventListener('change', () => dash.setParams({ kind: e.value })));
+  document.querySelectorAll('#f-kind, #t-kind').forEach((e) => e.addEventListener('change', () => dash.setParams({ kind: e.value })));
+  document.querySelectorAll('#t-q').forEach((e) => e.addEventListener('input', () => dash.setParams({ q: e.value })));
+  document.querySelectorAll('[data-t]').forEach((e) => e.addEventListener('input', () => dash.setParams({ [e.dataset.t]: e.value === '' ? '' : Number(e.value) })));
+  document.querySelectorAll('#t-clear').forEach((e) => e.addEventListener('click', () => dash.setParams({ q: '', kind: 'all', t_blk: '', t_bsc: '', t_sc: '', t_div: '' })));
+  // Highlight the column under the pointer, like rows.
+  document.querySelectorAll('#ranking table').forEach((tbl) => {
+    let col = -1;
+    const clear = () => { tbl.querySelectorAll('.colhl').forEach((c) => c.classList.remove('colhl')); col = -1; };
+    tbl.addEventListener('pointerover', (ev) => {
+      if (ev.pointerType && ev.pointerType !== 'mouse') return;
+      const cell = ev.target.closest('td, th'); if (!cell || !tbl.contains(cell)) return;
+      if (cell.cellIndex === col && cell.classList.contains('colhl')) return; clear(); col = cell.cellIndex;
+      tbl.querySelectorAll(`tr > :nth-child(${col + 1})`).forEach((c) => c.classList.add('colhl'));
+    });
+    tbl.addEventListener('pointerleave', clear);
+  });
   document.querySelectorAll('[data-w]').forEach((e) => e.addEventListener('input', () => dash.setParams({ [e.dataset.w]: Number(e.value) })));
   document.querySelectorAll('#f-reset').forEach((e) => e.addEventListener('click', () => dash.resetParams()));
   document.querySelectorAll('#ranking th[data-sort] button').forEach((b) => b.addEventListener('click', () => {
@@ -677,7 +752,7 @@ dash.draw('table', (tb) => {
   if (R.status === 'error') { tb.replaceChildren(); const tr = SD.el('tr'); const td = SD.el('td', { colspan: 8, class: 'failed' }, 'The school data didn’t load.'); tr.append(td); tb.append(tr); return; }
   if (R.status !== 'ok') { tb.replaceChildren(); return; }
   const p = SD.P(); const E = SD.el;
-  const rows = SD.visible(R.data).filter((r) => r.kind !== 'Private');
+  const rows = SD.tableRows(SD.visible(R.data));
   const S = dash.data('summary'); const sm = S.status === 'ok' && S.data && S.data[0];
   const nPub = R.data.filter((r) => r.kind !== 'Private').length;
   const k = p.sort || 'rank'; const dir = p.dir === 'desc' ? -1 : 1;
@@ -688,7 +763,7 @@ dash.draw('table', (tb) => {
   });
   tb.replaceChildren(...rows.map((r) => {
     const tr = E('tr', { 'data-key': encodeURIComponent(r.id), class: r.id === p.school ? 'sel' : null, tabindex: '0' });
-    const name = E('td'); name.append(document.createTextNode(r.name));
+    const name = E('td', { class: 'name' }); name.append(document.createTextNode(r.name));
     name.append(E('div', { class: 'city' }, r.city));
     const kind = E('td'); const dot = E('span', { class: 'pill' }); dot.style.background = SD.color(r.kind); kind.append(dot, r.kind);
     const f = (v, fmt) => (v === null || v === undefined ? '—' : fmt(v));
@@ -705,8 +780,9 @@ dash.draw('table', (tb) => {
 dash.draw('table-count', (e) => {
   const R = dash.data('ranked');
   if (R.status !== 'ok') { e.textContent = ''; return; }
-  const n = SD.visible(R.data).filter((r) => r.kind !== 'Private').length;
-  e.textContent = `Showing ${n} public and charter schools.`;
+  const all = SD.visible(R.data).filter((r) => r.kind !== 'Private').length;
+  const n = SD.tableRows(SD.visible(R.data)).length;
+  e.textContent = n === all ? `Showing all ${n} public and charter schools.` : n ? `Showing ${n} of ${all} public and charter schools.` : `No schools match. Try loosening a filter or clearing the search.`;
 });
 
 // Private schools
