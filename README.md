@@ -4,10 +4,10 @@ An interactive dashboard comparing public, charter and private elementary school
 
 It ranks schools on four measures, each weighted by a slider:
 
-- **Black representation**: the share of students who are Black, as a percentile among the schools shown.
+- **Black representation** (40% by default): the share of students who are Black, as a percentile among the schools shown.
 - **Black students' results**: the share of Black students meeting the state English and math standards in 2026.
-- **Test scores**: the average share of 3rd–5th graders meeting the English, math and science standards.
-- **Diversity**: the chance that two students picked at random are of different races or ethnicities.
+- **Test scores** (20%): the average share of 3rd–5th graders meeting the English, math and science standards.
+- **Diversity** (20%): the chance that two students picked at random are of different races or ethnicities.
 
 The page is one self-contained file (`index.html`) with the data and charting library built in, so it works offline too.
 

@@ -47,7 +47,7 @@ a{color:var(--sky)}
 <script>
 // A small stand-in for the dashboard runtime: shared state, derived tables, and redraws.
 {
-  const DEFAULTS = { w_blk: 2, w_bsc: 2, w_sc: 1, w_div: 1, area: 'all', kind: 'all', school: '', sort: 'rank', dir: 'asc' };
+  const DEFAULTS = { w_blk: 2, w_bsc: 1, w_sc: 1, w_div: 1, area: 'all', kind: 'all', school: '', sort: 'rank', dir: 'asc' };
   let params = { ...DEFAULTS };
   const src = { schools: { status: 'loading', data: [] }, basemap: { status: 'loading', data: null } };
   const calcs = {}, draws = {}, listeners = [];
@@ -126,6 +126,11 @@ a{color:var(--sky)}
 .sd .axis path, .sd .axis line { stroke: var(--cds-chart-axis); }
 .sd .grid line { stroke: var(--cds-chart-grid); }
 .sd .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 8px 10px; font-size: 12px; line-height: 1.4; max-width: 240px; z-index: 5; }
+.gtip { position: fixed; z-index: 50; max-width: 290px; background: var(--cds-surface-popover); color: var(--color-fg); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: 10px; padding: 9px 11px; font: 13px/1.45 var(--font-anthropic-sans); pointer-events: none; }
+.gtip[hidden] { display: none; }
+.sd .i { display: inline-block; margin-left: 4px; font-size: 11px; opacity: .65; cursor: help; vertical-align: 1px; }
+.sd [data-tip] { cursor: help; }
+.sd .facts .num[data-tip], .sd .kpi .num[data-tip], .sd .bar .v[data-tip], .sd .legend b[data-tip] { text-decoration: underline dotted rgba(143,211,255,.5); text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .sd .tip .t { font-weight: var(--cds-font-weight-medium); }
 .sd .tip .m { color: var(--cds-text-secondary); }
 .sd .dot { cursor: pointer; }
@@ -202,7 +207,7 @@ a{color:var(--sky)}
     <fieldset class="ctl weights">
       <legend>How much each counts in the rank</legend>
       <label class="wrow"><span>Black representation</span><input type="range" id="f-w-blk" data-w="w_blk" min="0" max="4" step="1" value="2"><output data-draw="w-blk"></output></label>
-      <label class="wrow"><span>Black students’ results</span><input type="range" id="f-w-bsc" data-w="w_bsc" min="0" max="4" step="1" value="2"><output data-draw="w-bsc"></output></label>
+      <label class="wrow"><span>Black students’ results</span><input type="range" id="f-w-bsc" data-w="w_bsc" min="0" max="4" step="1" value="1"><output data-draw="w-bsc"></output></label>
       <label class="wrow"><span>Test scores</span><input type="range" id="f-w-sc" data-w="w_sc" min="0" max="4" step="1" value="1"><output data-draw="w-sc"></output></label>
       <label class="wrow"><span>Diversity</span><input type="range" id="f-w-div" data-w="w_div" min="0" max="4" step="1" value="1"><output data-draw="w-div"></output></label>
     </fieldset>
@@ -211,10 +216,10 @@ a{color:var(--sky)}
 
   <section class="two" id="charts">
     <div class="card" id="scatter-card" data-embeddable>
-      <h2>Test scores vs. diversity</h2>
-      <p class="sub">Each dot is a school. Up is higher 2026 scores, right is more diverse, and <b>bigger dots have a larger share of Black students</b>. Tap a dot for details.</p>
+      <h2>Test scores vs. Black representation</h2>
+      <p class="sub">Each dot is a school. Up is higher 2026 scores; right is a larger share of Black students. The horizontal scale is stretched at the low end so the many schools under 10% don’t pile up. Tap a dot for details.</p>
       <div class="chart" data-draw="scatter" data-source="ranked summary"></div>
-      <div class="legend"><span><i class="sw c0"></i>District public</span><span><i class="sw c1"></i>Charter</span><span>Bigger dot: more Black students</span><span>Dashed lines: area medians</span></div>
+      <div class="legend"><span><i class="sw c0"></i>District public</span><span><i class="sw c1"></i>Charter</span><span>Dashed lines: area medians</span></div>
     </div>
     <div class="card" id="map-card" data-embeddable>
       <h2>Where they are</h2>
@@ -278,7 +283,7 @@ a{color:var(--sky)}
       <li><b>Lowest group</b>: the English-and-math score of the school's lowest-scoring race/ethnicity group, among groups with at least 11 students. A diverse school where this is high is doing well by everyone.</li>
       <li><b>Low-income</b>: the share of tested students the state counts as socioeconomically disadvantaged. Scores track family income closely, so compare schools with similar shares.</li>
       <li><b>Black representation</b>: the share of tested students who are Black, turned into a percentile among the schools here (100 = the highest Black share). <b>Black students’ results</b>: the share of Black students meeting the English and math standards in 2026, as a percentile among the 137 schools that report it. It uses grades 3–5 where the state publishes them; where those are hidden, it uses the school's all-grades total, which for K–8 schools also includes middle schoolers. Many of these are small groups (11–30 students), so treat them as a rough signal. Schools with fewer than 11 Black students tested show a dash and are ranked on the other three measures only.</li>
-      <li><b>Rank</b>: each school's percentile for Black representation, scores and diversity, blended using the three sliders. By default Black representation and Black students’ results count for a third each, and overall scores and diversity a sixth each.</li>
+      <li><b>Rank</b>: each school's percentile for Black representation, scores and diversity, blended using the three sliders. By default Black representation counts for 40%, and Black students’ results, overall scores and diversity 20% each.</li>
       <li>The state hides results for any group under 11 students, so some bars are blank. "Miles" is the straight-line distance to the nearest of the three city halls.</li>
       <li>Sources: California Department of Education, CAASPP 2026 research files and school directory. Private school tuition and grades were collected separately from each school and may change.</li>
     </ul>
@@ -293,7 +298,7 @@ window.SD = (() => {
   const pct = d3.format('.0%');
   const KIND = { Public: 0, Charter: 1, Private: 2 };
   const color = (k) => dash.colors[KIND[k] ?? 0];
-  const P = () => Object.assign({ w_blk: 2, w_bsc: 2, w_sc: 1, w_div: 1, area: 'all', kind: 'all', school: '', sort: 'rank', dir: 'asc' }, dash.params());
+  const P = () => Object.assign({ w_blk: 2, w_bsc: 1, w_sc: 1, w_div: 1, area: 'all', kind: 'all', school: '', sort: 'rank', dir: 'asc' }, dash.params());
   const visible = (rows) => {
     const p = P();
     return rows.filter((r) => (p.area === 'all' || r.nearest === p.area)
@@ -309,6 +314,83 @@ window.SD = (() => {
     return e;
   };
   return { pct, color, P, visible, num, safeUrl, select, el };
+})();
+
+// Plain-language explanations shown on hover (or tap on a phone).
+window.SDT = (() => {
+  const pct = d3.format('.0%'); const f2 = d3.format('.2f');
+  const H = {
+    rank: 'Where this school places among the public and charter schools here, using the four sliders. 1 is the best match for what you weighted.',
+    name: 'School name and city.',
+    kind: 'District public schools fill seats through the district’s enrollment lottery. Charter schools are free public schools with their own separate application.',
+    pct_black: 'Share of the school’s tested students (grades 3–5) who are Black.',
+    score_black: 'Share of Black students who met the state standard in English and math on the 2026 tests. A dash means fewer than 11 Black students were tested, so the state doesn’t publish it.',
+    academic: 'Average share of students meeting the state standard across three 2026 tests: English and math (grades 3–5) and science (grade 5).',
+    diversity: 'Chance that two students picked at random are of different races or ethnicities. 0 = everyone is the same group; 0.8 = no group dominates.',
+    lowest_group: 'English and math result for the school’s lowest-scoring race/ethnicity group (groups of 11+ students). High means the school does well by every group.',
+    pct_low_income: 'Share of tested students the state counts as socioeconomically disadvantaged. Scores track family income, so compare schools with similar shares.',
+    miles: 'Straight-line distance to the nearest of the San Francisco, Oakland or Berkeley city halls.',
+    grades: 'Grades the school offers.',
+    tuition: 'Yearly tuition before any financial aid.',
+    language: 'Language program the school offers.',
+    w_blk: 'How much the share of Black students counts in the rank.',
+    w_bsc: 'How much Black students’ English and math results count. Schools with too few Black students to report are ranked on the other measures.',
+    w_sc: 'How much the school’s overall test results count.',
+    w_div: 'How much the diversity index counts.',
+  };
+  const med = (sm, k, fmt) => (sm && sm[k] != null ? ` The typical school here: ${fmt(sm[k])}.` : '');
+  const cell = (k, r, sm, n) => {
+    const v = r[k];
+    switch (k) {
+      case 'rank': return `#${r.rank} of ${n} public and charter schools at your current slider settings.`;
+      case 'pct_black': return `${pct(v || 0)} of tested students here are Black.${med(sm, 'median_black', pct)}`;
+      case 'score_black': return v == null ? 'Fewer than 11 Black students were tested, so the state doesn’t publish this. The school is ranked on the other measures.'
+        : `${pct(v)} of Black students here met the English and math standards${r.black_scope === 'all' ? ' (all tested grades)' : ' (grades 3–5)'}${r.black_tested ? `, out of about ${r.black_tested} tested` : ''}.${med(sm, 'median_score_black', pct)}`;
+      case 'academic': return `On average, ${pct(v)} of students met the standards in English, math and science.${med(sm, 'median_academic', pct)}`;
+      case 'diversity': return `${Math.round(v * 100)}% chance that two random students here are of different races or ethnicities (index ${f2(v)}).${med(sm, 'median_diversity', f2)}`;
+      case 'lowest_group': return v == null ? 'No race/ethnicity group had enough students to report.' : `The lowest-scoring race/ethnicity group here had ${pct(v)} meeting the English and math standards.${med(sm, 'median_lowest_group', pct)}`;
+      case 'pct_low_income': return `${pct(v)} of tested students are from low-income families.${med(sm, 'median_pct_low_income', pct)}`;
+      case 'miles': return `${d3.format('.1f')(v)} miles in a straight line from ${r.nearest} city hall.`;
+      default: return H[k] || '';
+    }
+  };
+  // One floating box for the whole page.
+  const box = document.createElement('div'); box.className = 'gtip'; box.hidden = true; box.setAttribute('role', 'tooltip');
+  let cur = null;
+  const show = (el) => {
+    const t = el.getAttribute('data-tip'); if (!t) return;
+    if (!box.isConnected) document.body.append(box);
+    box.textContent = t; box.hidden = false; cur = el;
+    const r = el.getBoundingClientRect(); const bw = box.offsetWidth, bh = box.offsetHeight;
+    let left = Math.min(Math.max(8, r.left + r.width / 2 - bw / 2), window.innerWidth - bw - 8);
+    let top = r.bottom + 8; if (top + bh > window.innerHeight - 8) top = Math.max(8, r.top - bh - 8);
+    box.style.left = `${left}px`; box.style.top = `${top}px`;
+  };
+  const hide = () => { box.hidden = true; cur = null; };
+  document.addEventListener('pointerover', (e) => { if (e.pointerType !== 'mouse') return; const el = e.target.closest && e.target.closest('[data-tip]'); if (el) show(el); else hide(); });
+  document.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') return; const el = e.target.closest && e.target.closest('[data-tip]'); if (el && el !== cur) show(el); else hide(); });
+  document.addEventListener('focusin', (e) => { const el = e.target.closest && e.target.closest('[data-tip]'); if (el) show(el); });
+  window.addEventListener('scroll', hide, { passive: true });
+  // Header help: attach once the page is parsed.
+  const decorate = () => {
+    document.querySelectorAll('th[data-field]').forEach((th) => {
+      const t = H[th.dataset.field]; if (!t || th.hasAttribute('data-tip')) return;
+      th.setAttribute('data-tip', t); const i = document.createElement('span'); i.className = 'i'; i.setAttribute('aria-hidden', 'true'); i.textContent = 'ⓘ'; th.append(i);
+      const b = th.querySelector('button'); (b || th).setAttribute('aria-description', t);
+    });
+    document.querySelectorAll('.wrow').forEach((row) => {
+      const k = row.querySelector('[data-w]').dataset.w; const sp = row.querySelector('span');
+      if (sp.hasAttribute('data-tip')) return;
+      sp.setAttribute('data-tip', H[k]); const i = document.createElement('span'); i.className = 'i'; i.setAttribute('aria-hidden', 'true'); i.textContent = 'ⓘ'; sp.append(i);
+    });
+    const kt = { 'kpi-public': 'Public and charter elementary schools within 10 miles of the three city halls that reported 2026 state test results.',
+      'kpi-both': 'Schools in the top 25% here for overall test results and also in the top 25% for diversity.',
+      'kpi-black': 'Schools where at least 15% of tested students are Black.',
+      'kpi-median': 'Half the schools here have a higher average share of students meeting the English, math and science standards, half lower.' };
+    for (const [id, t] of Object.entries(kt)) document.querySelectorAll(`#${id} .num, #${id} .lbl`).forEach((e) => e.setAttribute('data-tip', t));
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', decorate); else decorate();
+  return { H, cell };
 })();
 
 // Ranking follows the slider: each school's percentile for scores and for diversity, blended.
@@ -346,7 +428,7 @@ dash.calc('summary', {
     const med = (k) => d3.median(pub, (s) => (s[k] === null ? undefined : +s[k]));
     return [{
       n_public: pub.length, n_both: both.length,
-      median_academic: med('academic'), median_diversity: med('diversity'), median_black: med('pct_black'),
+      median_academic: med('academic'), median_diversity: med('diversity'), median_black: med('pct_black'), median_score_black: med('score_black'), median_lowest_group: med('lowest_group'), median_pct_low_income: med('pct_low_income'), median_miles: med('miles'),
       n_black15: pub.filter((s) => s.pct_black >= 0.15).length,
       median_ela: med('ela'), median_math: med('math'), median_science: med('science'),
     }];
@@ -408,32 +490,32 @@ dash.draw('scatter', (box) => {
   if (R.status === 'error') { box.replaceChildren(SD.el('p', { class: 'failed' }, 'The school data didn’t load.')); return; }
   if (R.status !== 'ok') { box.textContent = '—'; return; }
   const p = SD.P();
-  const rows = SD.visible(R.data).filter((r) => r.kind !== 'Private' && r.academic !== null && r.diversity !== null);
+  const rows = SD.visible(R.data).filter((r) => r.kind !== 'Private' && r.academic !== null && r.pct_black !== null);
   const W = Math.max(280, box.clientWidth); const H = Math.max(320, Math.min(480, W * 0.8));
   const m = { t: 12, r: 14, b: 40, l: 44 };
-  const x = d3.scaleLinear().domain([0.15, 0.85]).range([m.l, W - m.r]);
+  const x = d3.scaleSqrt().domain([0, 0.6]).range([m.l, W - m.r]);
   const y = d3.scaleLinear().domain([0, 1]).range([H - m.b, m.t]);
   const svg = d3.create('svg').attr('width', W).attr('height', H).attr('viewBox', `0 0 ${W} ${H}`)
-    .attr('role', 'img').attr('aria-label', 'Scatter chart of each school’s 2026 test scores against its diversity index');
+    .attr('role', 'img').attr('aria-label', 'Scatter chart of each school’s 2026 test scores against its share of Black students');
   svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`)
     .call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat('')).call((g) => g.select('.domain').remove());
-  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 420 ? 4 : 7).tickFormat(d3.format('.1f')));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(W < 420 ? [0, 0.05, 0.2, 0.4, 0.6] : [0, 0.02, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6]).tickFormat(d3.format('.0%')));
   svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('.0%')));
-  svg.append('text').attr('x', W - m.r).attr('y', H - 6).attr('text-anchor', 'end').attr('fill', 'var(--cds-text-secondary)').attr('font-size', 11).text('Diversity index →');
+  svg.append('text').attr('x', W - m.r).attr('y', H - 6).attr('text-anchor', 'end').attr('fill', 'var(--cds-text-secondary)').attr('font-size', 11).text('Black students →');
   svg.append('text').attr('x', m.l + 4).attr('y', m.t + 10).attr('fill', 'var(--cds-text-secondary)').attr('font-size', 11).text('↑ Meeting standards');
   const sm = S.status === 'ok' && S.data && S.data[0];
   if (sm) {
-    svg.append('line').attr('x1', x(sm.median_diversity)).attr('x2', x(sm.median_diversity)).attr('y1', m.t).attr('y2', H - m.b)
+    svg.append('line').attr('x1', x(sm.median_black)).attr('x2', x(sm.median_black)).attr('y1', m.t).attr('y2', H - m.b)
       .attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 4');
     svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(sm.median_academic)).attr('y2', y(sm.median_academic))
       .attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 4');
-    svg.append('text').attr('x', W - m.r - 4).attr('y', m.t + 10).attr('text-anchor', 'end').attr('fill', 'var(--cds-text-secondary)').attr('font-size', 11).text('Higher scores, more diverse');
+    svg.append('text').attr('x', W - m.r - 4).attr('y', m.t + 10).attr('text-anchor', 'end').attr('fill', 'var(--cds-text-secondary)').attr('font-size', 11).text('Higher scores, more Black students');
   }
   const sorted = rows.slice().sort((a, b) => (a.id === p.school) - (b.id === p.school) || (b.pct_black || 0) - (a.pct_black || 0));
   const tip = SD.el('div', { class: 'tip', hidden: '' });
   svg.append('g').selectAll('circle').data(sorted, (d) => d.id).join('circle')
-    .attr('class', 'dot').attr('cx', (d) => x(d.diversity)).attr('cy', (d) => y(d.academic))
-    .attr('r', (d) => 2.5 + 10 * Math.sqrt(Math.min(+d.pct_black || 0, 0.6) / 0.6) + (d.id === p.school ? 2 : 0))
+    .attr('class', 'dot').attr('cx', (d) => x(Math.min(+d.pct_black || 0, 0.6))).attr('cy', (d) => y(d.academic))
+    .attr('r', (d) => (d.id === p.school ? 8 : 5))
     .style('fill', (d) => SD.color(d.kind)).style('fill-opacity', (d) => (d.id === p.school ? 0.95 : 0.6))
     .style('stroke', (d) => (d.id === p.school ? 'var(--color-fg)' : 'none')).style('stroke-width', 2.5)
     .on('pointerenter pointermove', (ev, d) => {
@@ -447,8 +529,8 @@ dash.draw('scatter', (box) => {
     .on('click', (ev, d) => SD.select(d.id));
   const sel = rows.find((r) => r.id === p.school);
   if (sel) {
-    const left = x(sel.diversity) > W * 0.6;
-    svg.append('text').attr('x', x(sel.diversity) + (left ? -12 : 12)).attr('y', y(sel.academic) + 4)
+    const sx = x(Math.min(+sel.pct_black || 0, 0.6)); const left = sx > W * 0.6;
+    svg.append('text').attr('x', sx + (left ? -12 : 12)).attr('y', y(sel.academic) + 4)
       .attr('text-anchor', left ? 'end' : 'start').attr('font-size', 12).attr('font-weight', 600)
       .attr('fill', 'var(--color-fg)').attr('stroke', 'var(--color-panel)').attr('stroke-width', 3).attr('paint-order', 'stroke').text(sel.name);
   }
@@ -527,7 +609,7 @@ dash.draw('detail', (box) => {
   const parts = [head];
   if (s.kind === 'Private') {
     const facts = E('div', { class: 'facts' });
-    const f1 = E('div'); f1.append(E('div', { class: 'num', 'data-source': 'ranked', 'data-field': 'tuition', 'data-where': where }, s.tuition ? d3.format('$,.0f')(s.tuition) : '—'), E('div', { class: 'lbl' }, 'Tuition per year (from your sheet)'));
+    const f1 = E('div'); f1.append(E('div', { class: 'num', 'data-source': 'ranked', 'data-field': 'tuition', 'data-where': where }, s.tuition ? d3.format('$,.0f')(s.tuition) : '—'), E('div', { class: 'lbl' }, 'Tuition per year'));
     const f2 = E('div'); f2.append(E('div', { class: 'num' }, s.grades || '—'), E('div', { class: 'lbl' }, 'Grades'));
     facts.append(f1, f2);
     parts.push(facts, E('p', {}, s.language), E('p', { class: 'note' }, 'Private schools don’t take California’s state tests, so there are no scores or diversity figures to compare here.'));
@@ -535,7 +617,11 @@ dash.draw('detail', (box) => {
     return;
   }
   const facts = E('div', { class: 'facts' });
-  const fact = (field, val, label) => { const f = E('div'); f.append(mk('div', field, val, 'num'), E('div', { class: 'lbl' }, label)); facts.append(f); };
+  const sm0 = S.status === 'ok' && S.data && S.data[0]; const nPub = R.data.filter((r) => r.kind !== 'Private').length;
+  const fact = (field, val, label) => {
+    const f = E('div'); const n = mk('div', field, val, 'num'); n.setAttribute('data-tip', SDT.cell(field, s, sm0, nPub));
+    const l = E('div', { class: 'lbl', 'data-tip': SDT.H[field] || '' }, label); f.append(n, l); facts.append(f);
+  };
   fact('rank', `#${s.rank}`, `of ${R.data.filter((r) => r.kind !== 'Private').length} at your slider settings`);
   fact('academic', SD.pct(s.academic), 'Average meeting standards');
   fact('pct_black', SD.pct(s.pct_black || 0), 'Black students');
@@ -554,7 +640,12 @@ dash.draw('detail', (box) => {
       fl.style.width = `${Math.max(0, Math.min(1, v)) * 100}%`; fl.style.background = c;
       tr.append(fl);
       if (medians && sm && sm[`median_${field}`] !== undefined) { const md = E('div', { class: 'med', title: 'Area median' }); md.style.left = `calc(${sm[`median_${field}`] * 100}% - 1px)`; tr.append(md); }
-      row.append(tr, mk('span', field, SD.pct(v), 'v'));
+      const subj = { ela: 'the English standard (grades 3–5)', math: 'the math standard (grades 3–5)', science: 'the science standard (grade 5)' }[field];
+      const who = label === 'Low-income' ? 'low-income students' : label === 'Two or more races' ? 'multiracial students' : `${label} students`;
+      const md = medians && sm && sm[`median_${field}`] != null ? ` The typical school here: ${SD.pct(sm[`median_${field}`])}.` : '';
+      const vv = mk('span', field, SD.pct(v), 'v');
+      vv.setAttribute('data-tip', subj ? `${SD.pct(v)} of students met ${subj}.${md}` : `${SD.pct(v)} of ${who} here met the English and math standards.`);
+      row.append(tr, vv);
       col.append(row);
     });
     return col;
@@ -571,7 +662,7 @@ dash.draw('detail', (box) => {
   segs.forEach(([label, field], i) => {
     const v = +s[field] || 0; sum += v; const c = dash.colors[i % dash.colors.length];
     const sp = E('span'); sp.style.width = `${v * 100}%`; sp.style.background = c; stack.append(sp);
-    const l = E('span'); const sw = E('i', { class: 'sw' }); sw.style.background = c; l.append(sw, `${label} `, mk('b', field, SD.pct(v))); leg.append(l);
+    const l = E('span'); const sw = E('i', { class: 'sw' }); sw.style.background = c; const bb = mk('b', field, SD.pct(v)); bb.setAttribute('data-tip', `${SD.pct(v)} of tested students here are ${label === 'Two or more' ? 'two or more races' : label}.`); l.append(sw, `${label} `, bb); leg.append(l);
   });
   if (sum < 0.995) { const l = E('span'); const sw = E('i', { class: 'sw' }); sw.style.background = 'var(--color-bg)'; sw.style.border = '1px solid var(--color-border-line)'; l.append(sw, `Other ${SD.pct(1 - sum)}`); leg.append(l); }
   demo.append(stack, leg, E('p', { class: 'note' }, `Based on ${s.tested} students tested in grades 3–5${s.kind === 'Charter' ? '' : ''}. The gray tick on each score bar is the median school here.`));
@@ -587,6 +678,8 @@ dash.draw('table', (tb) => {
   if (R.status !== 'ok') { tb.replaceChildren(); return; }
   const p = SD.P(); const E = SD.el;
   const rows = SD.visible(R.data).filter((r) => r.kind !== 'Private');
+  const S = dash.data('summary'); const sm = S.status === 'ok' && S.data && S.data[0];
+  const nPub = R.data.filter((r) => r.kind !== 'Private').length;
   const k = p.sort || 'rank'; const dir = p.dir === 'desc' ? -1 : 1;
   rows.sort((a, b) => {
     const av = a[k]; const bv = b[k];
@@ -599,11 +692,10 @@ dash.draw('table', (tb) => {
     name.append(E('div', { class: 'city' }, r.city));
     const kind = E('td'); const dot = E('span', { class: 'pill' }); dot.style.background = SD.color(r.kind); kind.append(dot, r.kind);
     const f = (v, fmt) => (v === null || v === undefined ? '—' : fmt(v));
-    tr.append(E('td', { class: 'num' }, String(r.rank)), name, kind,
-      E('td', { class: 'num' }, f(r.pct_black, SD.pct)), E('td', { class: 'num' }, f(r.score_black, SD.pct)),
-      E('td', { class: 'num' }, f(r.academic, SD.pct)), E('td', { class: 'num' }, f(r.diversity, d3.format('.2f'))),
-      E('td', { class: 'num' }, f(r.lowest_group, SD.pct)), E('td', { class: 'num' }, f(r.pct_low_income, SD.pct)),
-      E('td', { class: 'num' }, f(r.miles, d3.format('.1f'))));
+    const td = (k, fmt) => E('td', { class: 'num', 'data-tip': SDT.cell(k, r, sm, nPub) }, k === 'rank' ? String(r.rank) : f(r[k], fmt));
+    kind.setAttribute('data-tip', SDT.H.kind);
+    tr.append(td('rank'), name, kind, td('pct_black', SD.pct), td('score_black', SD.pct), td('academic', SD.pct), td('diversity', d3.format('.2f')),
+      td('lowest_group', SD.pct), td('pct_low_income', SD.pct), td('miles', d3.format('.1f')));
     tr.addEventListener('click', () => SD.select(r.id));
     tr.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') SD.select(r.id); });
     return tr;
@@ -627,7 +719,7 @@ dash.draw('private', (tb) => {
   tb.replaceChildren(...rows.map((r) => {
     const tr = E('tr', { 'data-key': encodeURIComponent(r.id), class: r.id === SD.P().school ? 'sel' : null, tabindex: '0' });
     const nm = E('td'); nm.append(document.createTextNode(r.name), E('div', { class: 'city' }, r.city));
-    tr.append(nm, E('td', {}, r.grades || '—'), E('td', { class: 'num' }, r.tuition ? d3.format('$,.0f')(r.tuition) : '—'), E('td', {}, r.language || '—'), E('td', { class: 'num' }, d3.format('.1f')(r.miles)));
+    tr.append(nm, E('td', {}, r.grades || '—'), E('td', { class: 'num', 'data-tip': r.tuition ? `${d3.format('$,.0f')(r.tuition)} a year before financial aid.` : '' }, r.tuition ? d3.format('$,.0f')(r.tuition) : '—'), E('td', {}, r.language || '—'), E('td', { class: 'num', 'data-tip': SDT.cell('miles', r) }, d3.format('.1f')(r.miles)));
     tr.addEventListener('click', () => SD.select(r.id));
     tr.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') SD.select(r.id); });
     return tr;
