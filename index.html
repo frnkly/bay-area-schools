@@ -201,9 +201,14 @@ a{color:var(--sky)}
 .sd [data-collapse] > h2, .sd [data-collapse] > .chead { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
 .sd [data-collapse] > .chead h4 { margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--sky, var(--color-fg-muted)); font-weight: 600; }
 .sd .controls > h2, .sd .controls > .csum { flex: 1 1 100%; }
-.sd .ctog { margin-left: auto; flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--color-border-line); background: transparent; color: var(--color-fg); font-size: 16px; line-height: 1; cursor: pointer; display: inline-grid; place-items: center; transition: transform .15s; }
+.sd .ctog { margin-left: auto; flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--color-border-line); background: transparent; color: var(--color-fg); font-size: 16px; line-height: 1; cursor: pointer; display: inline-grid; place-items: center; }
 .sd .ctog:focus-visible { outline: 2px solid var(--sun, currentColor); outline-offset: 2px; }
-.sd [data-collapse].collapsed > h2 .ctog, .sd [data-collapse].collapsed > .chead .ctog { transform: rotate(-90deg); }
+/* Minus when open, plus when collapsed */
+.sd .ctog { position: relative; }
+.sd .ctog::before, .sd .ctog::after { content: ''; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; margin: -1px 0 0 -7px; border-radius: 1px; background: currentColor; transition: transform .15s; }
+.sd .ctog::after { transform: rotate(90deg) scaleX(0); }
+.sd [data-collapse].collapsed > h2 .ctog::after, .sd [data-collapse].collapsed > .chead .ctog::after { transform: rotate(90deg) scaleX(1); }
+.sd .ctog:hover { background: rgba(143,211,255,.12); }
 .sd [data-collapse].collapsed > :not(h2):not(.chead):not(.csum) { display: none !important; }
 .sd [data-collapse] > .csum { display: none; margin: 4px 0 0; color: var(--color-fg-muted); font-size: 14px; }
 .sd [data-collapse].collapsed > .csum { display: block; }
@@ -1118,7 +1123,7 @@ dash.draw('tfilters-summary', (e) => {
     const head = sec.querySelector(':scope > .chead') || sec.querySelector(':scope > h2');
     if (!head) return;
     const label = (head.textContent || '').trim();
-    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'ctog'; btn.textContent = '▾';
+    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'ctog';
     head.append(btn);
     const apply = () => {
       const c = !!st[key]; sec.classList.toggle('collapsed', c);
