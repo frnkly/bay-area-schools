@@ -1,0 +1,1303 @@
+[
+ {
+  "id": "07617966099717",
+  "short": "Ohlone",
+  "headline": "Suburban Hercules school with weekly art, music and science specialists and a Life Lab garden.",
+  "unique": [
+   "Weekly classes with an art teacher, a music teacher and a science teacher, depending on grade.",
+   "School garden with Life Lab programs.",
+   "Positive Behavior Intervention and Support (PBIS) school-wide.",
+   "Farthest of your top choices: about 9 miles north of Berkeley, in Hercules."
+  ],
+  "programs": {
+   "Art": "Weekly art specialist.",
+   "Music": "Weekly music specialist; parents describe a strong music program.",
+   "Science & outdoors": "Science specialist; Life Lab school garden."
+  },
+  "care": "WCCUSD after-school programs run until 6 pm at many sites; check Ohlone's current provider.",
+  "black_support": [],
+  "getting_in": "West Contra Costa Unified district school in Hercules. You would need an SFUSD release plus a WCCUSD inter-district permit.",
+  "feeder": "Hercules Middle, then Hercules High.",
+  "principal": null,
+  "sources": [
+   {
+    "t": "Welcome to Ohlone (school newsletter)",
+    "u": "https://secure.smore.com/n/t1kvm-welcome-to-ohlone"
+   },
+   {
+    "t": "WCCUSD expanded learning",
+    "u": "https://www.wccusd.net/Domain/9"
+   }
+  ],
+  "state": {
+   "trend": {
+    "2023": {
+     "all": 0.5371,
+     "black": 0.34,
+     "black_n": 25
+    },
+    "2024": {
+     "all": 0.5829,
+     "black": 0.26,
+     "black_n": 25
+    },
+    "2025": {
+     "all": 0.66,
+     "black": 0.58,
+     "black_n": 25
+    },
+    "2026": {
+     "all": 0.6537,
+     "black": 0.5,
+     "black_n": 33
+    }
+   },
+   "teachers": 25,
+   "black_teachers": 1,
+   "susp_black": 3.6,
+   "susp_all": 0.6,
+   "abs_black": 16.4,
+   "abs_all": 17.1
+  },
+  "checked": "2026-12-18"
+ },
+ {
+  "id": "01612596002141",
+  "short": "Redwood Heights",
+  "headline": "Oakland hills school with a parent-funded studio art program, garden and field science, and an active Dads Club.",
+  "unique": [
+   "Parents' Fund runs a Studio Art Program; won a California Arts Council arts-integration grant.",
+   "Garden & Field Science Program.",
+   "Family affinity groups, including an LGBTQ affinity group.",
+   "Strong PTA plus a Dads Club with many community events."
+  ],
+  "programs": {
+   "Art": "Studio Art Program run by the Parents' Fund.",
+   "Music": "Music program funded by the parents' association.",
+   "Science & outdoors": "Garden & Field Science Program."
+  },
+  "hours": "8:40 am to 3:00 pm",
+  "care": "On-site after-school program. The City's Town After School Program at Redwood Heights Rec Center next door fills quickly (waitlist).",
+  "black_support": [],
+  "getting_in": "Oakland Unified district school. As San Francisco residents you would need an inter-district transfer: a release from SFUSD plus acceptance by OUSD, then a seat through OUSD enrollment. Popular schools fill with neighborhood families first, so transfer seats are space-available.",
+  "feeder": null,
+  "principal": "Cynthia Bagby",
+  "sources": [
+   {
+    "t": "OUSD school directory",
+    "u": "https://www.ousd.org/our-schools/school-directory/schools/~board/school-directory/post/redwood-heights-elementary-school"
+   },
+   {
+    "t": "Redwood Heights clubs & committees",
+    "u": "https://redwoodheights.ousd.org/get-involved/clubs-committees"
+   },
+   {
+    "t": "California Arts Council grant",
+    "u": "https://arts.ca.gov/?p=57846"
+   },
+   {
+    "t": "Redwood Heights Recreation Center",
+    "u": "https://www.oaklandca.gov/topics/redwood-heights-recreation-center"
+   }
+  ],
+  "state": {
+   "trend": {
+    "2023": {
+     "all": 0.6698,
+     "black": 0.4566,
+     "black_n": 23
+    },
+    "2024": {
+     "all": 0.7441,
+     "black": 0.4318,
+     "black_n": 22
+    },
+    "2025": {
+     "all": 0.7121,
+     "black": 0.4565,
+     "black_n": 23
+    },
+    "2026": {
+     "all": 0.7089,
+     "black": 0.3962,
+     "black_n": 26
+    }
+   },
+   "teachers": 20,
+   "black_teachers": 2,
+   "susp_black": 5.4,
+   "susp_all": 1.3,
+   "abs_black": 23.2,
+   "abs_all": 10.1
+  },
+  "checked": "2026-12-18"
+ },
+ {
+  "id": "01611436090211",
+  "short": "Emerson (Berkeley)",
+  "headline": "Small, warm Berkeley school (about 290 students) with art, music, PE, cooking and gardening.",
+  "unique": [
+   "One of Berkeley's smaller elementaries.",
+   "Cooking and gardening classes on top of art, music and PE.",
+   "Intervention, tutoring and after-school programs reach more than half the students.",
+   "California Distinguished School (2018)."
+  ],
+  "programs": {
+   "Art": "Weekly art.",
+   "Music": "Weekly music; instrumental music (strings, woodwinds, brass) in grades 4-5.",
+   "Movement & sports": "PE twice a week, often with dance.",
+   "Science & outdoors": "Gardening and cooking."
+  },
+  "care": "Kids' World on site (sliding-scale fees) and BUSD LEARNS. Demand can exceed space.",
+  "black_support": [
+   "District-wide: BUSD funds an African American Success Framework and Black Studies teacher leaders (2026-27 plan)."
+  ],
+  "getting_in": "Berkeley Unified district school. You would need an SFUSD release plus a BUSD inter-district permit; BUSD assigns elementary seats by zone and ranked preferences (Round 1 for 2026-27 ran Jan 5 to Feb 6, 2026).",
+  "feeder": null,
+  "principal": "Jana Holmes (2023-24 report card)",
+  "sources": [
+   {
+    "t": "BUSD: Emerson",
+    "u": "https://www.berkeleyschools.net/schools/elementary-schools/emerson/"
+   },
+   {
+    "t": "Emerson after-school options",
+    "u": "https://emerson-website-sandbox.squarespace.com/after-school"
+   },
+   {
+    "t": "BUSD: Elementary schools at a glance",
+    "u": "https://www.berkeleyschools.net/admissions/elementary-schools-at-a-glance/"
+   },
+   {
+    "t": "BUSD after-school programs (BEARS, LEARNS)",
+    "u": "https://www.berkeleyschools.net/schools/berkeley-after-school-programs/"
+   },
+   {
+    "t": "BUSD 2026-27 BSEP plan (African American Success Framework)",
+    "u": "https://www.berkeleyschools.net/wp-content/uploads/2026/04/2026-27-BSEP-Student-Achievement-Strategies-Annual-Plan-for-PO-Discussion.pdf"
+   }
+  ],
+  "state": {
+   "trend": {
+    "2023": {
+     "all": 0.7116,
+     "black": 0.3333,
+     "black_n": 15
+    },
+    "2024": {
+     "all": 0.7366,
+     "black": 0.3947,
+     "black_n": 19
+    },
+    "2025": {
+     "all": 0.7239,
+     "black": 0.2778,
+     "black_n": 18
+    },
+    "2026": {
+     "all": 0.7341,
+     "black": 0.4091,
+     "black_n": 22
+    }
+   },
+   "teachers": 24,
+   "black_teachers": 1,
+   "susp_black": 2.1,
+   "susp_all": 0.7,
+   "abs_black": 39.6,
+   "abs_all": 15.6
+  },
+  "checked": "2026-12-18"
+ },
+ {
+  "id": "01612596001945",
+  "short": "Joaquin Miller",
+  "headline": "Hills school next to Joaquin Miller Park with a new art classroom and maker space and an on-site JCC after-school club.",
+  "unique": [
+   "New art classroom and maker space.",
+   "JCC East Bay \"Kids' Club\" runs after care on campus, with electives like music, dance, art, chess, yoga, coding and drama."
+  ],
+  "programs": {
+   "Art": "Art classes in a new art room and maker space.",
+   "Music": "Music during the school day."
+  },
+  "hours": "8:30 am to 2:50 pm",
+  "care": "Before and after care on site (JCC Kids' Club).",
+  "black_support": [],
+  "getting_in": "Oakland Unified district school. As San Francisco residents you would need an inter-district transfer: a release from SFUSD plus acceptance by OUSD, then a seat through OUSD enrollment. Popular schools fill with neighborhood families first, so transfer seats are space-available.",
+  "feeder": null,
+  "principal": "Swaicha Chanduri",
+  "sources": [
+   {
+    "t": "OUSD school directory",
+    "u": "https://www.ousd.org/our-schools/school-directory/schools/~board/school-directory/post/joaquin-miller-elementary-school"
+   },
+   {
+    "t": "JCC Kids' Club at Joaquin Miller",
+    "u": "https://jcceastbay.org/?p=1598"
+   }
+  ],
+  "state": {
+   "trend": {
+    "2023": {
+     "all": 0.5604,
+     "black": 0.3935,
+     "black_n": 30
+    },
+    "2024": {
+     "all": 0.5503,
+     "black": 0.3667,
+     "black_n": 30
+    },
+    "2025": {
+     "all": 0.5752,
+     "black": 0.4138,
+     "black_n": 29
+    },
+    "2026": {
+     "all": 0.5466,
+     "black": 0.3182,
+     "black_n": 33
+    }
+   },
+   "teachers": 25,
+   "black_teachers": 2,
+   "susp_black": 4.8,
+   "susp_all": 1.6,
+   "abs_black": 22.6,
+   "abs_all": 16.5
+  },
+  "checked": "2026-12-18"
+ },
+ {
+  "id": "01612596002083",
+  "short": "Montclair",
+  "headline": "Montclair Village school on a 3.5-acre campus where the PTA pays for library, music, art and garden teachers.",
+  "unique": [
+   "PTA funds library, music, art and garden instruction plus intervention staff.",
+   "Weekly rotation of garden, PE, music and library.",
+   "On-site after-school enrichment program run with the Montclair Rec Center."
+  ],
+  "programs": {
+   "Art": "PTA-funded art.",
+   "Music": "PTA-funded music.",
+   "Movement & sports": "Weekly PE.",
+   "Science & outdoors": "Weekly garden class."
+  },
+  "hours": "8:30 am to 2:45 pm",
+  "care": "Before and after care on site; the City's Montclair After-Care also picks up K-2.",
+  "black_support": [],
+  "getting_in": "Oakland Unified district school. As San Francisco residents you would need an inter-district transfer: a release from SFUSD plus acceptance by OUSD, then a seat through OUSD enrollment. Popular schools fill with neighborhood families first, so transfer seats are space-available.",
+  "feeder": null,
+  "principal": null,
+  "sources": [
+   {
+    "t": "OUSD school directory",
+    "u": "https://www.ousd.org/our-schools/school-directory/schools/~board/school-directory/post/montclair-elementary-school"
+   },
+   {
+    "t": "Berkeley Parents Network: Montclair",
+    "u": "https://www.berkeleyparentsnetwork.org/recommend/schools/oakland/montclair"
+   }
+  ],
+  "state": {
+   "trend": {
+    "2023": {
+     "all": 0.7273,
+     "black": 0.48,
+     "black_n": 37
+    },
+    "2024": {
+     "all": 0.67,
+     "black": 0.4405,
+     "black_n": 42
+    },
+    "2025": {
+     "all": 0.6625,
+     "black": 0.5185,
+     "black_n": 27
+    },
+    "2026": {
+     "all": 0.6773,
+     "black": 0.3966,
+     "black_n": 29
+    }
+   },
+   "teachers": 30,
+   "black_teachers": 4,
+   "susp_black": 1.5,
+   "susp_all": 1.7,
+   "abs_black": 23.4,
+   "abs_all": 12.6
+  },
+  "checked": "2026-12-18"
+ },
+ {
+  "id": "01612596001648",
+  "short": "Chabot",
+  "headline": "Rockridge school with a very large PTA budget funding art, music, science, garden and Spanish, plus an African American Male Achievement program.",
+  "unique": [
+   "PTA budget of about $690,000 (2023-24) pays for art, music, library, science, gardening and Spanish.",
+   "African American Male Achievement (AAMA) program on site.",
+   "Mission names interrupting inequitable practices and challenging biases.",
+   "Walking distance to Rockridge BART."
+  ],
+  "programs": {
+   "Art": "Weekly art for all grades.",
+   "Music": "Chorus, percussion, movement and instrumental music.",
+   "Language": "PTA-funded Spanish.",
+   "Science & outdoors": "Science enrichment; garden being rebuilt for outdoor learning."
+  },
+  "hours": "8:35 am to 2:50 pm",
+  "care": "Before and after care on site.",
+  "black_support": [
+   "African American Male Achievement (AAMA) program."
+  ],
+  "getting_in": "Oakland Unified district school. As San Francisco residents you would need an inter-district transfer: a release from SFUSD plus acceptance by OUSD, then a seat through OUSD enrollment. Popular schools fill with neighborhood families first, so transfer seats are space-available. Chabot is heavily requested, though families report waitlist movement through the summer.",
+  "feeder": "Claremont Middle.",
+  "principal": "Caroline \"Carol\" Asis Guggino",
+  "sources": [
+   {
+    "t": "OUSD school directory",
+    "u": "https://www.ousd.org/our-schools/school-directory/schools/~board/school-directory/post/chabot-elementary-school"
+   },
+   {
+    "t": "Chabot enrichment",
+    "u": "https://chabotelementary.org/curriculum/enrichment"
+   },
+   {
+    "t": "Chabot PTA",
+    "u": "https://www.chabotelementary.org/pta"
+   },
+   {
+    "t": "Chabot middle school options",
+    "u": "https://chabotelementary.org/resources"
+   }
+  ],
+  "state": {
+   "trend": {
+    "2023": {
+     "all": 0.6856,
+     "black": 0.2742,
+     "black_n": 31
+    },
+    "2024": {
+     "all": 0.7083,
+     "black": 0.3333,
+     "black_n": 33
+    },
+    "2025": {
+     "all": 0.7132,
+     "black": 0.4189,
+     "black_n": 37
+    },
+    "2026": {
+     "all": 0.7156,
+     "black": 0.5125,
+     "black_n": 40
+    }
+   },
+   "teachers": 31,
+   "black_teachers": 6,
+   "susp_black": 0.0,
+   "susp_all": 0.3,
+   "abs_black": 17.8,
+   "abs_all": 9.4
+  },
+  "checked": "2026-12-18"
+ },
+ {
+  "id": "01611190122085",
+  "short": "Academy of Alameda",
+  "headline": "K-8 charter in Alameda with a social-justice and restorative-justice focus and one of the larger Black student communities on this list.",
+  "unique": [
+   "Social justice is part of the mission and the curriculum; parents praise its restorative justice approach.",
+   "Two linked charters (elementary and middle) on one campus, so K-8 continuity.",
+   "About 20% of tested students are Black, and about 90 Black students were tested in 2026."
+  ],
+  "programs": {
+   "Other": "Hands-on curriculum; music and extracurriculars mentioned by parents. Program details weren't on the pages I could reach, so ask on a tour."
+  },
+  "care": "On-site expanded learning (after-school) program.",
+  "black_support": [
+   "A larger Black student community than most schools here."
+  ],
+  "getting_in": "Free public charter with its own application and lottery, open to any California family. No inter-district transfer needed.",
+  "feeder": "Its own middle school (K-8).",
+  "principal": "Leah Rubin (elementary principal); Christine Chilcott (executive director)",
+  "sources": [
+   {
+    "t": "CDE school profile",
+    "u": "https://www.cde.ca.gov/sdprofile/details.aspx?cds=01611190122085"
+   },
+   {
+    "t": "Berkeley Parents Network: Academy of Alameda",
+    "u": "https://berkeleyparentsnetwork.org/recommend/schools/academy-alameda"
+   },
+   {
+    "t": "Idealist: The Academy of Alameda",
+    "u": "https://www.idealist.org/en/nonprofit/8c247953d2a94b56811ce3ce9201b2be-the-academy-of-alameda-alameda"
+   }
+  ],
+  "state": {
+   "trend": {
+    "2023": {
+     "all": 0.5117,
+     "black": 0.2575,
+     "black_n": 83
+    },
+    "2024": {
+     "all": 0.5158,
+     "black": 0.2191,
+     "black_n": 89
+    },
+    "2025": {
+     "all": 0.4746,
+     "black": 0.1618,
+     "black_n": 86
+    },
+    "2026": {
+     "all": 0.459,
+     "black": 0.2514,
+     "black_n": 91
+    }
+   },
+   "teachers": 30,
+   "black_teachers": 2,
+   "susp_black": 8.9,
+   "susp_all": 4.9,
+   "abs_black": 32.8,
+   "abs_all": 22.2
+  },
+  "checked": "2026-12-18"
+ },
+ {
+  "id": "01612596001739",
+  "short": "Cleveland",
+  "headline": "Small, very diverse school near Lake Merritt known for its eco-literacy garden program.",
+  "unique": [
+   "Eco-literacy program with a school garden.",
+   "PTA funds art, music, eco-literacy and on-site tutoring.",
+   "Families describe the community as diverse economically, racially and linguistically.",
+   "Two after-school options (JCC Kids' Club and Oakland Leaf); after-school soccer, drumming and guitar."
+  ],
+  "programs": {
+   "Art": "PTA-funded art.",
+   "Music": "PTA-funded music; drumming and guitar after school.",
+   "Movement & sports": "PE; after-school soccer.",
+   "Science & outdoors": "Eco-literacy garden program."
+  },
+  "hours": "8:30 am to 2:45 pm",
+  "care": "On-site after-school programs (JCC Kids' Club, Oakland Leaf); Lakeshore Children's Center also picks up.",
+  "black_support": [],
+  "getting_in": "Oakland Unified district school. As San Francisco residents you would need an inter-district transfer: a release from SFUSD plus acceptance by OUSD, then a seat through OUSD enrollment. Popular schools fill with neighborhood families first, so transfer seats are space-available.",
+  "feeder": null,
+  "principal": "Peter Van Tassel",
+  "sources": [
+   {
+    "t": "OUSD school directory",
+    "u": "https://www.ousd.org/our-schools/school-directory/schools/~board/school-directory/post/cleveland-elementary-school"
+   },
+   {
+    "t": "Berkeley Parents Network: Cleveland",
+    "u": "https://berkeleyparentsnetwork.org/node/4922"
+   },
+   {
+    "t": "Cleveland PTA",
+    "u": "https://my.donationmatch.com/nonprofits/cleveland-elementary-pta-2"
+   }
+  ],
+  "state": {
+   "trend": {
+    "2023": {
+     "all": 0.5833,
+     "black": 0.3111,
+     "black_n": 22
+    },
+    "2024": {
+     "all": 0.5804,
+     "black": 0.3934,
+     "black_n": 30
+    },
+    "2025": {
+     "all": 0.5891,
+     "black": 0.3636,
+     "black_n": 38
+    },
+    "2026": {
+     "all": 0.5077,
+     "black": 0.274,
+     "black_n": 36
+    }
+   },
+   "teachers": 21,
+   "black_teachers": 4,
+   "susp_black": 0.0,
+   "susp_all": 0.2,
+   "abs_black": 22.5,
+   "abs_all": 13.0
+  },
+  "checked": "2026-12-18"
+ },
+ {
+  "id": "01100170114363",
+  "short": "American Indian Public Charter II (AIMS)",
+  "headline": "Majority-Black K-8 college-prep charter in downtown Oakland with high expectations and the strongest Black student results on this list.",
+  "unique": [
+   "About 53% of tested students are Black, and about 200 Black students were tested in 2026, far more than anywhere else here.",
+   "Black students' results (53% meeting standards) are nearly the same as the school average.",
+   "Part of AIMS K-12, a college-prep charter network founded in 1996; first Oakland public school to win a National Blue Ribbon (2006).",
+   "Emphasis on family, accountability, high expectations and attendance."
+  ],
+  "programs": {
+   "Other": "College-prep model; AIMS describes a move \"from STEM to STEAM\" in 2019. Ask about arts and PE on a tour."
+  },
+  "care": "Ask the school.",
+  "black_support": [
+   "A majority-Black student body."
+  ],
+  "getting_in": "Free public charter with its own application and lottery, open to any California family. No inter-district transfer needed.",
+  "feeder": "Its own grades 6-8, then AIMS High School.",
+  "principal": null,
+  "watch": "Governance history: Oakland's school board moved to revoke AIMS charters in 2013 over financial mismanagement under its founder; the schools stayed open. Since 2026 the county office of education authorizes the school. Scores dipped in 2026 (56% overall, down from 67% in 2024).",
+  "sources": [
+   {
+    "t": "AIMS milestones",
+    "u": "https://aimsk12.squarespace.com/milestones"
+   },
+   {
+    "t": "Wikipedia: American Indian Model Schools",
+    "u": "https://en.wikipedia.org/wiki/American_Indian_Model_Schools"
+   },
+   {
+    "t": "Oakland LocalWiki: AIMS",
+    "u": "https://localwiki.org/oakland/American_Indian_Model_Schools"
+   }
+  ],
+  "state": {
+   "trend": {
+    "2023": {
+     "all": 0.6011,
+     "black": 0.5756,
+     "black_n": 188
+    },
+    "2024": {
+     "all": 0.667,
+     "black": 0.6547,
+     "black_n": 195
+    },
+    "2025": {
+     "all": 0.6256,
+     "black": 0.586,
+     "black_n": 215
+    },
+    "2026": {
+     "all": 0.5574,
+     "black": 0.5279,
+     "black_n": 197
+    }
+   },
+   "teachers": 20,
+   "black_teachers": 3,
+   "susp_black": 1.3,
+   "susp_all": 1.1,
+   "abs_black": 13.7,
+   "abs_all": 16.4
+  },
+  "checked": "2026-12-18"
+ },
+ {
+  "id": "01612596001853",
+  "short": "Glenview",
+  "headline": "Glenview neighborhood school featured by Edutopia for partnering with local artists on social-emotional learning.",
+  "unique": [
+   "Featured in Edutopia's \"Schools That Work\" for art and social-emotional learning with local artists.",
+   "Before and after care by Safe Passages, which describes its programs as culturally responsive.",
+   "Uniform: navy and white."
+  ],
+  "programs": {
+   "Art": "Artist partnerships tied to social-emotional learning.",
+   "Music": "Music, PE and technology supported by the PTA (parent reviews)."
+  },
+  "hours": "8:30 am to 2:45 pm",
+  "care": "Before and after care on site by Safe Passages (since 2025).",
+  "black_support": [],
+  "getting_in": "Oakland Unified district school. As San Francisco residents you would need an inter-district transfer: a release from SFUSD plus acceptance by OUSD, then a seat through OUSD enrollment. Popular schools fill with neighborhood families first, so transfer seats are space-available.",
+  "feeder": null,
+  "principal": "Matthew Takimoto",
+  "sources": [
+   {
+    "t": "OUSD school directory",
+    "u": "https://www.ousd.org/our-schools/school-directory/schools/~board/school-directory/post/glenview-elementary-school"
+   },
+   {
+    "t": "Glenview before/after care",
+    "u": "https://glenview.ousd.org/resources/after-school-and-before-school-care"
+   },
+   {
+    "t": "Edutopia: Glenview Elementary",
+    "u": "https://www.edutopia.org/school/glenview-elementary/"
+   }
+  ],
+  "state": {
+   "trend": {
+    "2023": {
+     "all": 0.6146,
+     "black": 0.4,
+     "black_n": 20
+    },
+    "2024": {
+     "all": 0.5477,
+     "black": 0.3571,
+     "black_n": 28
+    },
+    "2025": {
+     "all": 0.5935,
+     "black": 0.2807,
+     "black_n": 28
+    },
+    "2026": {
+     "all": 0.542,
+     "black": 0.3429,
+     "black_n": 35
+    }
+   },
+   "teachers": 27,
+   "black_teachers": 1,
+   "susp_black": 0.0,
+   "susp_all": 0.4,
+   "abs_black": 23.9,
+   "abs_all": 10.3
+  },
+  "checked": "2026-12-18"
+ },
+ {
+  "id": "01611436090252",
+  "short": "Ruth Acty",
+  "headline": "Top-scoring Berkeley school named for Berkeley's first Black teacher, with dance, Crowden vocal music and MOCHA art.",
+  "unique": [
+   "Renamed in 2020 for Ruth Acty, who in 1943 became Berkeley's first African American teacher.",
+   "Enrichment includes Groove Moves dance, vocals with Crowden Music School, garden, library and art with MOCHA (Museum of Children's Art).",
+   "Motto: \"Working together makes learning better!\""
+  ],
+  "programs": {
+   "Art": "Art with MOCHA (5-10 sessions a year) plus weekly BUSD art.",
+   "Music": "Vocals with Crowden Music School; BUSD instrumental music in grades 4-5.",
+   "Movement & sports": "Groove Moves dance class; PE.",
+   "Science & outdoors": "Garden."
+  },
+  "care": "RAZ (fee-based, often full with a waitlist) and BEARS (sliding scale) run jointly on site.",
+  "black_support": [
+   "District-wide: BUSD funds an African American Success Framework and Black Studies teacher leaders (2026-27 plan)."
+  ],
+  "getting_in": "Berkeley Unified district school. You would need an SFUSD release plus a BUSD inter-district permit; BUSD assigns elementary seats by zone and ranked preferences (Round 1 for 2026-27 ran Jan 5 to Feb 6, 2026).",
+  "feeder": "King Middle, then Berkeley High.",
+  "principal": null,
+  "sources": [
+   {
+    "t": "BUSD: Ruth Acty",
+    "u": "https://www.berkeleyschools.net/schools/elementary-schools/ruth-acty-elementary/"
+   },
+   {
+    "t": "Ruth Acty new families",
+    "u": "https://reed-dog-cd63.squarespace.com/new-familiesinfo"
+   },
+   {
+    "t": "Ruth Acty after school",
+    "u": "https://reed-dog-cd63.squarespace.com/afterschoolinfo"
+   },
+   {
+    "t": "BUSD: Elementary schools at a glance",
+    "u": "https://www.berkeleyschools.net/admissions/elementary-schools-at-a-glance/"
+   },
+   {
+    "t": "BUSD 2026-27 BSEP plan (African American Success Framework)",
+    "u": "https://www.berkeleyschools.net/wp-content/uploads/2026/04/2026-27-BSEP-Student-Achievement-Strategies-Annual-Plan-for-PO-Discussion.pdf"
+   }
+  ],
+  "state": {
+   "trend": {
+    "2023": {
+     "all": 0.8414,
+     "black": 0.5,
+     "black_n": 18
+    },
+    "2024": {
+     "all": 0.8705,
+     "black": 0.5556,
+     "black_n": 13
+    },
+    "2025": {
+     "all": 0.8553,
+     "black": 0.4706,
+     "black_n": 17
+    },
+    "2026": {
+     "all": 0.8268,
+     "black": 0.4194,
+     "black_n": 15
+    }
+   },
+   "teachers": 29,
+   "black_teachers": 2,
+   "susp_black": 0.0,
+   "susp_all": 0.0,
+   "abs_black": 30.0,
+   "abs_all": 6.7
+  },
+  "checked": "2026-12-18"
+ },
+ {
+  "id": "01612596001911",
+  "short": "Hillcrest",
+  "headline": "Small K-8 in the Upper Rockridge hills with PTA-funded art, music, Spanish and PE, plus middle school sports and band.",
+  "unique": [
+   "K-8 on one campus (about 390 students), so no middle school lottery.",
+   "Science fair feeding the OUSD STEM Fair, an Art & Science fair, and \"Hillcrest Got Talent\".",
+   "Middle schoolers play in the Oakland Athletic League (volleyball, basketball, soccer, flag football, futsal, cross country).",
+   "Strong Black student results in 2026 (65% meeting standards), though only 20 Black students were tested."
+  ],
+  "programs": {
+   "Art": "PTA-funded art; Art & Science fair.",
+   "Music": "PTA-funded music; middle school band.",
+   "Language": "PTA-funded Spanish.",
+   "Movement & sports": "PE; Oakland Athletic League teams in middle school."
+  },
+  "hours": "8:30 am to 2:45 pm (K-5)",
+  "care": "Before and after care on site by Bay Area Community Resources (BACR).",
+  "black_support": [],
+  "getting_in": "Oakland Unified district school. As San Francisco residents you would need an inter-district transfer: a release from SFUSD plus acceptance by OUSD, then a seat through OUSD enrollment. Popular schools fill with neighborhood families first, so transfer seats are space-available. Hillcrest is small and usually has waitlists.",
+  "feeder": "Its own middle school (K-8).",
+  "principal": null,
+  "sources": [
+   {
+    "t": "OUSD school directory",
+    "u": "https://www.ousd.org/our-schools/school-directory/schools/~board/school-directory/post/hillcrest-k-8"
+   },
+   {
+    "t": "Hillcrest student life",
+    "u": "https://hillcrest.ousd.org/parent-information/student-life"
+   },
+   {
+    "t": "Berkeley Parents Network: Hillcrest",
+    "u": "https://www.berkeleyparentsnetwork.org/recommend/schools/oakland/rockridge"
+   }
+  ],
+  "state": {
+   "trend": {
+    "2023": {
+     "all": 0.7421,
+     "black": 0.3333,
+     "black_n": 18
+    },
+    "2024": {
+     "all": 0.6848,
+     "black": 0.3333,
+     "black_n": 27
+    },
+    "2025": {
+     "all": 0.6896,
+     "black": 0.4815,
+     "black_n": 27
+    },
+    "2026": {
+     "all": 0.7634,
+     "black": 0.65,
+     "black_n": 20
+    }
+   },
+   "teachers": 22,
+   "black_teachers": 0,
+   "susp_black": 2.5,
+   "susp_all": 0.7,
+   "abs_black": 10.5,
+   "abs_all": 9.3
+  },
+  "checked": "2026-12-18"
+ },
+ {
+  "id": "01611436105316",
+  "short": "John Muir (Berkeley)",
+  "headline": "One of Berkeley's smallest schools, in a 1916 Tudor building with a creek running through campus.",
+  "unique": [
+   "A creek runs through the campus and is used in science and art.",
+   "Historic 1916 Tudor building in the Claremont neighborhood.",
+   "Families mention a program for deaf and hard-of-hearing students, with interpreters in classrooms.",
+   "PTA events like the Walk-A-Thon, May Fair and Beach Day."
+  ],
+  "programs": {
+   "Art": "Weekly BUSD art; creek-based art projects.",
+   "Music": "BUSD music teachers; instrumental music in grades 4-5.",
+   "Science & outdoors": "Creek-based science; garden."
+  },
+  "care": "BEARS (sliding scale, before and after school, plus summer and breaks) and Kids in Motion on site.",
+  "black_support": [
+   "District-wide: BUSD funds an African American Success Framework and Black Studies teacher leaders (2026-27 plan)."
+  ],
+  "getting_in": "Berkeley Unified district school. You would need an SFUSD release plus a BUSD inter-district permit; BUSD assigns elementary seats by zone and ranked preferences (Round 1 for 2026-27 ran Jan 5 to Feb 6, 2026).",
+  "feeder": null,
+  "principal": null,
+  "sources": [
+   {
+    "t": "BUSD: John Muir",
+    "u": "https://www.berkeleyschools.net/schools/elementary-schools/john-muir-elementary/"
+   },
+   {
+    "t": "Berkeley Parents Network: John Muir",
+    "u": "https://berkeleyparentsnetwork.org/node/4952"
+   },
+   {
+    "t": "BUSD: Elementary schools at a glance",
+    "u": "https://www.berkeleyschools.net/admissions/elementary-schools-at-a-glance/"
+   },
+   {
+    "t": "BUSD 2026-27 BSEP plan (African American Success Framework)",
+    "u": "https://www.berkeleyschools.net/wp-content/uploads/2026/04/2026-27-BSEP-Student-Achievement-Strategies-Annual-Plan-for-PO-Discussion.pdf"
+   }
+  ],
+  "state": {
+   "trend": {
+    "2023": {
+     "all": 0.6309,
+     "black": 0.1579,
+     "black_n": 19
+    },
+    "2024": {
+     "all": 0.7007,
+     "black": 0.3182,
+     "black_n": 11
+    },
+    "2025": {
+     "all": 0.7157,
+     "black": 0.2917,
+     "black_n": 12
+    },
+    "2026": {
+     "all": 0.7008,
+     "black": 0.4333,
+     "black_n": 15
+    }
+   },
+   "teachers": 27,
+   "black_teachers": 1,
+   "susp_black": 0.0,
+   "susp_all": 0.0,
+   "abs_black": 33.3,
+   "abs_all": 8.9
+  },
+  "checked": "2026-12-18"
+ },
+ {
+  "id": "01612590132514",
+  "short": "Francophone Charter",
+  "headline": "TK-8 French-English dual immersion charter in East Oakland, with a 25% Black student body and the most Black teachers on this list.",
+  "unique": [
+   "French-English dual immersion from TK through 8th grade, opened in 2015.",
+   "7 of its 20 teachers are Black (35%), the highest share on this list.",
+   "Zero suspensions in 2024-25.",
+   "Small (about 330 students) in Toler Heights."
+  ],
+  "programs": {
+   "Language": "French-English dual immersion."
+  },
+  "care": "Before and after school care on site until 6 pm.",
+  "black_support": [
+   "35% of teachers are Black.",
+   "About 25% of tested students are Black."
+  ],
+  "getting_in": "Free public charter with its own application and lottery, open to any California family. No inter-district transfer needed. (You've already applied.)",
+  "feeder": "Its own middle school (K-8).",
+  "principal": null,
+  "watch": "Overall test results fell to 42% in 2026, from 58% in 2023. Worth asking what changed.",
+  "sources": [
+   {
+    "t": "Idealist: Francophone Charter School of Oakland",
+    "u": "https://www.idealist.org/en/nonprofit/9204c2708fc04a259542591fbf69ee6b-francophone-charter-school-of-oakland-oakland"
+   },
+   {
+    "t": "GuideStar: FCSO mission",
+    "u": "https://www.guidestar.org/profile/46-4356231"
+   },
+   {
+    "t": "Berkeley Parents Network: Francophone",
+    "u": "https://www.berkeleyparentsnetwork.org/node/10346"
+   }
+  ],
+  "state": {
+   "trend": {
+    "2023": {
+     "all": 0.5822,
+     "black": 0.5217,
+     "black_n": 23
+    },
+    "2024": {
+     "all": 0.5395,
+     "black": 0.42,
+     "black_n": 25
+    },
+    "2025": {
+     "all": 0.5349,
+     "black": 0.4531,
+     "black_n": 32
+    },
+    "2026": {
+     "all": 0.4198,
+     "black": 0.2785,
+     "black_n": 39
+    }
+   },
+   "teachers": 20,
+   "black_teachers": 7,
+   "susp_black": 0.0,
+   "susp_all": 0.0,
+   "abs_black": 16.4,
+   "abs_all": 14.7
+  },
+  "checked": "2026-12-18"
+ },
+ {
+  "id": "38684786102479",
+  "short": "Claire Lilienthal",
+  "headline": "SF K-8 with Korean dual-language immersion, a long arts-integration history with SFArtsEd, and outdoor education.",
+  "unique": [
+   "Korean dual-language immersion, the only one in SFUSD.",
+   "Long history of arts integration with SFArtsEd; artists in residence, ceramics, dance, theater, guitar and instrumental music.",
+   "Two campuses: K-2 at Madison (Inner Richmond), grades 3-8 at Winfield Scott (Marina).",
+   "Education Outside, Playworks, project-based learning; social worker on staff."
+  ],
+  "programs": {
+   "Art": "Visual arts, ceramics, artists in residence (SFArtsEd, Streetside Stories).",
+   "Music": "Music program, instrumental music, guitar.",
+   "Movement & sports": "Dance; Playworks.",
+   "Language": "Korean dual-language immersion.",
+   "Science & outdoors": "Gardening; Education Outside; outdoor education trips.",
+   "Other": "Coding, theater, writing and poetry."
+  },
+  "hours": "K-5: 9:30 am to 3:45 pm (Wednesdays to 2:30 pm)",
+  "care": "CLASP after-school program (K-2, Madison campus) and YMCA Claire Lilienthal Learning Academy; clubs include Tae Kwon Do, chess, drama and Spanish.",
+  "black_support": [],
+  "getting_in": "San Francisco Unified district school: apply through the SFUSD enrollment application by ranking schools. No transfer needed. Very popular, so seats are hard to get.",
+  "feeder": "Its own middle school (K-8).",
+  "principal": "Molly Pope",
+  "sources": [
+   {
+    "t": "SFUSD: Claire Lilienthal details",
+    "u": "https://www.sfusd.edu/node/21247"
+   },
+   {
+    "t": "SFUSD: Claire Lilienthal",
+    "u": "https://sfusd.edu/node/255"
+   },
+   {
+    "t": "SFUSD: Korean Dual Language Immersion",
+    "u": "https://sfusd.edu/vi/node/4670"
+   }
+  ],
+  "state": {
+   "trend": {
+    "2023": {
+     "all": 0.8151,
+     "black": 0.3334,
+     "black_n": 24
+    },
+    "2024": {
+     "all": 0.8204,
+     "black": 0.3261,
+     "black_n": 23
+    },
+    "2025": {
+     "all": 0.8194,
+     "black": 0.4483,
+     "black_n": 29
+    },
+    "2026": {
+     "all": 0.8015,
+     "black": 0.4,
+     "black_n": 30
+    }
+   },
+   "teachers": 32,
+   "black_teachers": 1,
+   "susp_black": 2.0,
+   "susp_all": 0.3,
+   "abs_black": 20.0,
+   "abs_all": 10.5
+  },
+  "checked": "2026-12-18"
+ },
+ {
+  "id": "01612596002109",
+  "short": "Peralta",
+  "headline": "Temescal school founded in 1880 and designated an OUSD Arts Demonstration School, with art at the center of the curriculum and an African American Female Excellence program.",
+  "unique": [
+   "Designated OUSD Arts Demonstration (anchor) School; art is \"the heart and soul\" of the school.",
+   "Weekly Art, Garden, Library, PE, Technology and Vocal Music; upper grades get OUSD instrumental music.",
+   "Student murals, quilts and street banners hang around Temescal and in local hospitals.",
+   "Edible gardens, a small amphitheater and a native garden replaced asphalt; monthly family garden days.",
+   "African American Female Excellence (AAFE) program on site."
+  ],
+  "programs": {
+   "Art": "Weekly art; mural projects with a resident artist; school-wide Stewardship Project.",
+   "Music": "Weekly vocal music; instrumental music in upper grades.",
+   "Movement & sports": "Weekly PE.",
+   "Science & outdoors": "Weekly garden class; edible and native gardens.",
+   "Other": "Technology; pioneered the Second Step social-skills program now used across OUSD."
+  },
+  "hours": "8:30 am to 2:45 pm",
+  "care": "Morning care from 7:45 am (parent group); P.E.A.C.E. after-school program until 6 pm (East Bay Agency for Children).",
+  "black_support": [
+   "African American Female Excellence (AAFE) program."
+  ],
+  "getting_in": "Oakland Unified district school. As San Francisco residents you would need an inter-district transfer: a release from SFUSD plus acceptance by OUSD, then a seat through OUSD enrollment. Popular schools fill with neighborhood families first, so transfer seats are space-available.",
+  "feeder": "Claremont Middle, then Oakland Tech (per parents).",
+  "principal": "Dana Sudduth",
+  "sources": [
+   {
+    "t": "OUSD school directory",
+    "u": "https://www.ousd.org/our-schools/school-directory/schools/~board/school-directory/post/peralta-elementary-school"
+   },
+   {
+    "t": "Peralta curriculum & programs",
+    "u": "https://peralta.ousd.org/curriculum-programs"
+   },
+   {
+    "t": "About Peralta",
+    "u": "https://www.peraltaschool.org/about-peralta"
+   },
+   {
+    "t": "Peralta P.E.A.C.E. after school",
+    "u": "https://peralta.ousd.org/curriculum-programs/after-school-program-peace"
+   }
+  ],
+  "state": {
+   "trend": {
+    "2023": {
+     "all": 0.6511,
+     "black": 0.3333,
+     "black_n": 21
+    },
+    "2024": {
+     "all": 0.7,
+     "black": 0.2059,
+     "black_n": 17
+    },
+    "2025": {
+     "all": 0.7253,
+     "black": 0.3929,
+     "black_n": 14
+    },
+    "2026": {
+     "all": 0.6869,
+     "black": 0.4333,
+     "black_n": 15
+    }
+   },
+   "teachers": 18,
+   "black_teachers": 2,
+   "susp_black": 0.0,
+   "susp_all": 0.6,
+   "abs_black": 13.8,
+   "abs_all": 3.7
+  },
+  "checked": "2026-12-18"
+ },
+ {
+  "id": "01612596001754",
+  "short": "Crocker Highlands",
+  "headline": "Century-old California Distinguished School where the PTA spends about $1,500 per child on art, music, library and aides.",
+  "unique": [
+   "Founded in 1925 and celebrating 100 years.",
+   "PTA spends about $1,500 per child, funding visual arts, music, library, technology and classroom aides.",
+   "7 of its 23 teachers are Black (30%), the second-highest share on this list.",
+   "After-school enrichment classes are popular and often fill in minutes."
+  ],
+  "programs": {
+   "Art": "PTA-funded visual arts.",
+   "Music": "PTA-funded music.",
+   "Other": "Library and technology."
+  },
+  "hours": "8:45 am to 2:45 pm",
+  "care": "Before and after care on site; Urban Schoolhouse (7-9 am and 2:30-6 pm) and Lakeshore Children's Center also serve Crocker.",
+  "black_support": [
+   "30% of teachers are Black."
+  ],
+  "getting_in": "Oakland Unified district school. As San Francisco residents you would need an inter-district transfer: a release from SFUSD plus acceptance by OUSD, then a seat through OUSD enrollment. Popular schools fill with neighborhood families first, so transfer seats are space-available.",
+  "feeder": null,
+  "principal": "Kim Dung Nguyen",
+  "sources": [
+   {
+    "t": "OUSD school directory (via search)",
+    "u": "https://www.ousd.org/our-schools/school-directory/schools/~board/school-directory/post/crocker-highlands-elementary-school"
+   },
+   {
+    "t": "Crocker PTA giving page",
+    "u": "https://givebutter.com/supportcrocker"
+   },
+   {
+    "t": "Crocker Annual Giving 2025-26",
+    "u": "https://givebutter.com/annualgiving25-26"
+   },
+   {
+    "t": "Berkeley Parents Network: Crocker",
+    "u": "https://berkeleyparentsnetwork.org/node/4928"
+   }
+  ],
+  "state": {
+   "trend": {
+    "2023": {
+     "all": 0.7206,
+     "black": 0.48,
+     "black_n": 25
+    },
+    "2024": {
+     "all": 0.7417,
+     "black": 0.4792,
+     "black_n": 24
+    },
+    "2025": {
+     "all": 0.7297,
+     "black": 0.36,
+     "black_n": 25
+    },
+    "2026": {
+     "all": 0.7391,
+     "black": 0.5,
+     "black_n": 17
+    }
+   },
+   "teachers": 23,
+   "black_teachers": 7,
+   "susp_black": 4.7,
+   "susp_all": 0.9,
+   "abs_black": 12.5,
+   "abs_all": 5.1
+  },
+  "checked": "2026-12-18"
+ },
+ {
+  "id": "38684786041602",
+  "short": "Thomas Starr King",
+  "headline": "Potrero Hill school with Mandarin dual immersion, an autism-focused program, a recent modernization and a 2024 California Honor Roll award.",
+  "unique": [
+   "Two Mandarin dual-immersion classes per grade starting in kindergarten.",
+   "Autism-focused special day class plus full inclusion.",
+   "Recently modernized campus with a new library and admin building.",
+   "2024 California Honor Roll for academic performance.",
+   "Wellness center and on-site mentoring."
+  ],
+  "programs": {
+   "Art": "Art class, visual arts, STEAM.",
+   "Music": "Music and instrumental music.",
+   "Movement & sports": "Dance; extensive sports in after-school.",
+   "Language": "Mandarin dual immersion.",
+   "Science & outdoors": "Gardening; Education Outside.",
+   "Other": "Coding."
+  },
+  "hours": "7:50 am to 2:05 pm (Wednesdays to 12:50 pm)",
+  "care": "YMCA Urban Services on site until 6 pm (sports, music, chess, swimming, Mandarin support); off-site options pick up.",
+  "black_support": [],
+  "getting_in": "San Francisco Unified district school: apply through the SFUSD enrollment application by ranking schools. No transfer needed.",
+  "feeder": null,
+  "principal": "Dr. Samatra Downing",
+  "sources": [
+   {
+    "t": "SFUSD: Starr King",
+    "u": "https://www.sfusd.edu/school/starr-king-elementary-school"
+   },
+   {
+    "t": "SFUSD: Starr King details",
+    "u": "https://www.sfusd.edu/ar/node/307/details"
+   },
+   {
+    "t": "Starr King academic programs",
+    "u": "https://starrkingschool.squarespace.com/academic-programs-1"
+   }
+  ],
+  "state": {
+   "trend": {
+    "2023": {
+     "all": 0.6162,
+     "black": 0.1765,
+     "black_n": 17
+    },
+    "2024": {
+     "all": 0.6351,
+     "black": 0.1176,
+     "black_n": 17
+    },
+    "2025": {
+     "all": 0.6277,
+     "black": 0.1176,
+     "black_n": 17
+    },
+    "2026": {
+     "all": 0.7222,
+     "black": 0.3182,
+     "black_n": 11
+    }
+   },
+   "teachers": 20,
+   "black_teachers": 2,
+   "susp_black": 2.8,
+   "susp_all": 1.7,
+   "abs_black": 63.9,
+   "abs_all": 22.2
+  },
+  "checked": "2026-12-18"
+ },
+ {
+  "id": "38684786041420",
+  "short": "McKinley",
+  "headline": "Small Castro school (about 250 students) with SF Symphony's Adventures in Music, artists in residence and choir.",
+  "unique": [
+   "Small school drawing families from across the city.",
+   "Adventures in Music with the SF Symphony, artists in residence, choir and dance.",
+   "Rainbow stairs and a lower yard in the heart of the Castro."
+  ],
+  "programs": {
+   "Art": "Artist in residence; visual arts.",
+   "Music": "Adventures in Music (SF Symphony); choir; music program.",
+   "Movement & sports": "Dance."
+  },
+  "hours": "7:50 am to 2:05 pm (Wednesdays to 12:50 pm)",
+  "care": "After School Enrichment Program (ASEP) on site, 2-6 pm (Wednesdays from 1 pm).",
+  "black_support": [],
+  "getting_in": "San Francisco Unified district school: apply through the SFUSD enrollment application by ranking schools. No transfer needed.",
+  "feeder": null,
+  "principal": "John Collins",
+  "watch": "Only about 20 Black students attend, the fewest on this list.",
+  "sources": [
+   {
+    "t": "SFUSD: McKinley",
+    "u": "https://sfusd.edu/vi/node/268"
+   },
+   {
+    "t": "SFUSD: McKinley details",
+    "u": "https://www.sfusd.edu/es/node/268/details"
+   }
+  ],
+  "state": {
+   "trend": {
+    "2023": {
+     "all": 0.6978
+    },
+    "2024": {
+     "all": 0.6341
+    },
+    "2025": {
+     "all": 0.6601
+    },
+    "2026": {
+     "all": 0.6749
+    }
+   },
+   "teachers": 14,
+   "black_teachers": 0,
+   "susp_black": 0.0,
+   "susp_all": 1.3,
+   "abs_black": 47.4,
+   "abs_all": 20.6
+  },
+  "checked": "2026-12-18"
+ }
+]
