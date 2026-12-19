@@ -48,7 +48,10 @@ a{color:var(--sky)}
 // A small stand-in for the dashboard runtime: shared state, derived tables, and redraws.
 {
   const DEFAULTS = { w_blk: 2, w_bsc: 1, w_sc: 1, w_div: 1, area: 'all', kind: 'all', school: '', sort: 'rank', dir: 'asc', q: '', t_blk: '', t_bsc: '', t_sc: '', t_div: '', t_top: false, top: '' };
-  let params = { ...DEFAULTS };
+  const PKEY = 'sd.params.v1';
+  const loadP = () => { try { const s = JSON.parse(localStorage.getItem(PKEY) || '{}'); const o = {}; for (const k of Object.keys(DEFAULTS)) if (k in s) o[k] = s[k]; return o; } catch (e) { return {}; } };
+  const saveP = () => { try { localStorage.setItem(PKEY, JSON.stringify(params)); } catch (e) { /* storage unavailable */ } };
+  let params = { ...DEFAULTS, ...loadP() };
   const src = { schools: { status: 'loading', data: [] }, basemap: { status: 'loading', data: null }, top: { status: 'loading', data: [] } };
   const calcs = {}, draws = {}, listeners = [];
   let cache = {}, scheduled = false;
@@ -63,8 +66,9 @@ a{color:var(--sky)}
   window.dash = {
     colors: ['#8fd3ff', '#ff5c8a', '#ffd166', '#7ee0b5', '#c3a6ff', '#ffa36c'],
     params: () => params,
-    setParams: (p) => { params = { ...params, ...p }; later(); },
-    resetParams: () => { params = { ...DEFAULTS }; later(); },
+    setParams: (p) => { params = { ...params, ...p }; saveP(); later(); },
+    // Reset puts the area, type and weights back; the table's own filters have their Clear button.
+    resetParams: () => { const d = {}; ['w_blk', 'w_bsc', 'w_sc', 'w_div', 'area', 'kind'].forEach((k) => { d[k] = DEFAULTS[k]; }); params = { ...params, ...d }; saveP(); later(); },
     calc: (id, o) => { calcs[id] = o; },
     draw: (n, f) => { draws[n] = f; },
     onData: (f) => { listeners.push(f); },
@@ -120,6 +124,7 @@ a{color:var(--sky)}
 .sd .sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
 .sd .sw.sq { border-radius: 2px; }
 .sd .sw.ring { background: transparent; border: 2px solid var(--color-fg); width: 8px; height: 8px; }
+.sd .sw.fline { width: 18px; height: 0; border-radius: 0; background: transparent; border-top: 2px dashed var(--sun, #ffd166); vertical-align: middle; }
 .sd .sw.ring.tc { border-color: var(--sun, #ffd166); border-radius: 50%; }
 .sd .sw.c0 { background: var(--sd-c0); } .sd .sw.c1 { background: var(--sd-c1); } .sd .sw.c2 { background: var(--sd-c2); }
 .sd svg text { font-family: var(--font-anthropic-sans); }
@@ -192,6 +197,38 @@ a{color:var(--sky)}
 .sd .deep .srcs { font-size: 13px; color: var(--color-fg-muted); margin-top: 18px; }
 .sd .deep .srcs a { margin-right: 10px; display: inline-block; }
 .sd .btn.dd { margin-top: 10px; }
+/* Collapsible sections */
+.sd [data-collapse] > h2, .sd [data-collapse] > .chead { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+.sd [data-collapse] > .chead h4 { margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--sky, var(--color-fg-muted)); font-weight: 600; }
+.sd .controls > h2, .sd .controls > .csum { flex: 1 1 100%; }
+.sd .ctog { margin-left: auto; flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--color-border-line); background: transparent; color: var(--color-fg); font-size: 16px; line-height: 1; cursor: pointer; display: inline-grid; place-items: center; transition: transform .15s; }
+.sd .ctog:focus-visible { outline: 2px solid var(--sun, currentColor); outline-offset: 2px; }
+.sd [data-collapse].collapsed > h2 .ctog, .sd [data-collapse].collapsed > .chead .ctog { transform: rotate(-90deg); }
+.sd [data-collapse].collapsed > :not(h2):not(.chead):not(.csum) { display: none !important; }
+.sd [data-collapse] > .csum { display: none; margin: 4px 0 0; color: var(--color-fg-muted); font-size: 14px; }
+.sd [data-collapse].collapsed > .csum { display: block; }
+.sd [data-collapse].collapsed > h2 { margin-bottom: 0; }
+.sd .tfwrap { margin: 6px 0 12px; padding: 10px 14px; border: 1px solid var(--color-border-line); border-radius: 10px; }
+.sd .tfwrap .tfilters { margin-bottom: 4px; }
+.sd .tfwrap > .chead { margin-bottom: 8px; } .sd .tfwrap.collapsed > .chead { margin-bottom: 0; }
+/* Fixed deep-dive card and its floating button */
+.sd .dpanel { position: fixed; z-index: 40; top: 16px; right: 16px; width: min(460px, calc(100vw - 32px)); max-height: calc(100vh - 32px); display: flex; flex-direction: column; background: var(--color-panel); border: 1px solid var(--cds-border); border-radius: 14px; box-shadow: 0 18px 50px rgba(0,0,0,.5); }
+.sd .dpanel[hidden], .sd .fab[hidden] { display: none; }
+.sd .dphead { display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 18px; border-bottom: 1px solid var(--color-border-line); }
+.sd .dpt { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--sky, var(--color-fg-muted)); font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sd .dpclose { margin-left: auto; flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--color-border-line); background: transparent; color: var(--color-fg); font-size: 24px; line-height: 1; cursor: pointer; }
+.sd .dpclose:focus-visible, .sd .fab:focus-visible { outline: 2px solid var(--sun, currentColor); outline-offset: 2px; }
+.sd .dpbody { overflow: auto; padding: 16px 18px 20px; overscroll-behavior: contain; }
+.sd .dpanel .deep { margin: 0; border: 0; padding: 0; }
+.sd .dpanel .dgrid2 { grid-template-columns: 1fr; }
+.sd .dpanel .deep h3 { font-size: 26px; }
+.sd .fab { position: fixed; z-index: 40; right: 20px; bottom: 20px; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; max-width: calc(100vw - 40px); padding: 0 20px; border-radius: 999px; border: 0; background: var(--pink, #ff5c8a); color: #0a2540; font: 700 15px/1.2 var(--font-anthropic-sans); box-shadow: 0 10px 28px rgba(0,0,0,.45); cursor: pointer; }
+.sd .fab span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sd .fab .fi { font-size: 18px; }
+.sd .nodeep { margin: 0 0 14px; padding: 10px 12px; border-radius: 10px; border: 1px dashed var(--cds-border); color: var(--color-fg-muted); font-size: 14px; }
+@media (min-width: 1100px) { body.dp-open .wrap { margin-left: auto; margin-right: 492px; max-width: min(1240px, calc(100vw - 492px)); } }
+@media (max-width: 1099px) { .sd .dpanel { top: auto; bottom: 8px; left: 8px; right: 8px; width: auto; max-height: 62vh; } }
+@media print { .sd .dpanel, .sd .fab { display: none !important; } }
 .sd #ranking .colhl { background: var(--color-bg); }
 .sd #ranking thead th.colhl { color: var(--color-fg); }
 .sd #ranking tbody tr:hover td.colhl { background: rgba(143,211,255,.14); }
@@ -225,7 +262,9 @@ a{color:var(--sky)}
     <div class="card kpi" id="kpi-median" data-embeddable><div class="num" data-draw="k-median" data-source="summary" data-field="median_academic" data-row="0">—</div><div class="lbl">Median share of students meeting state standards</div></div>
   </section>
 
-  <section class="card controls" id="filters" aria-label="Filters">
+  <section class="card controls" id="filters" aria-label="Area and ranking settings" data-collapse="filters">
+    <h2>Area &amp; ranking</h2>
+    <p class="csum" data-draw="filters-summary"></p>
     <label class="ctl">Closest city hall
       <select class="dash-select" id="f-area" aria-label="Closest city hall">
         <option value="all">All three cities</option>
@@ -252,7 +291,7 @@ a{color:var(--sky)}
     <button class="btn" id="f-reset" type="button">Reset</button>
   </section>
 
-  <section class="card" id="top-choices">
+  <section class="card" id="top-choices" data-collapse="top-choices">
     <h2>Top choices: deep dives</h2>
     <p class="sub">Schools you’re looking at closely. Tap a school to see its programs, daily logistics, how Black students fare there, and how to get in. Programs change from year to year, so confirm them on a tour.</p>
     <div class="tablewrap">
@@ -270,18 +309,17 @@ a{color:var(--sky)}
         <tbody data-draw="top-table"></tbody>
       </table>
     </div>
-    <div class="deep" id="deep-dive" data-draw="top-detail"></div>
   </section>
 
   <section class="two" id="charts">
-    <div class="card" id="scatter-card" data-embeddable>
+    <div class="card" id="scatter-card" data-embeddable data-collapse="scatter">
       <h2>Test scores vs. Black representation</h2>
       <p class="sub">Each dot is a school. Up is higher 2026 scores; right is a larger share of Black students. The horizontal scale is stretched at the low end so the many schools under 10% don’t pile up. Tap a dot for details.</p>
       <p class="note fnote" data-draw="filter-note" hidden></p>
       <div class="chart" data-draw="scatter" data-source="ranked summary"></div>
-      <div class="legend"><span><i class="sw c0"></i>District public</span><span><i class="sw c1"></i>Charter</span><span><i class="sw ring tc"></i>Top choice</span><span>Dashed lines: area medians</span></div>
+      <div class="legend"><span><i class="sw c0"></i>District public</span><span><i class="sw c1"></i>Charter</span><span><i class="sw ring tc"></i>Top choice</span><span data-tip="The frontier connects the schools that no other school beats on both share of Black students and test scores. Moving along it, you can only gain one by giving up some of the other."><i class="sw fline"></i>Frontier</span><span>Grey dashed lines: area medians</span></div>
     </div>
-    <div class="card" id="map-card" data-embeddable>
+    <div class="card" id="map-card" data-embeddable data-collapse="map">
       <h2>Where they are</h2>
       <p class="sub">Dashed rings are 10 miles from each city hall. Private schools are placed at their ZIP code, so their spots are approximate.</p>
       <p class="note fnote" data-draw="filter-note" hidden></p>
@@ -290,13 +328,17 @@ a{color:var(--sky)}
     </div>
   </section>
 
-  <section class="card" id="school-detail" data-embeddable>
+  <section class="card" id="school-detail" data-embeddable data-collapse="school">
+    <h2>Selected school</h2>
     <div class="detail" data-draw="detail" data-source="ranked summary">—</div>
   </section>
 
-  <section class="card" id="ranking" data-embeddable>
+  <section class="card" id="ranking" data-embeddable data-collapse="ranking">
     <h2>All schools, ranked</h2>
     <p class="sub">Ranked by your slider settings among public and charter schools in this area. Tap a column to sort, a row to see the school.</p>
+    <div class="tfwrap" data-collapse="tfilters">
+    <div class="chead"><h4>Search &amp; filters</h4></div>
+    <p class="csum" data-draw="tfilters-summary"></p>
     <div class="tfilters" role="search" aria-label="Search and filter the table">
       <label class="ctl tsearch"><span>Search</span><input type="search" id="t-q" placeholder="School or city" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></label>
       <label class="ctl"><span>Type</span>
@@ -308,6 +350,7 @@ a{color:var(--sky)}
       <label class="ctl tmin"><span>Min. diversity (0–1)</span><span class="unit"><input type="number" id="t-div" data-t="t_div" min="0" max="1" step="0.05" inputmode="decimal" placeholder="Any"></span></label>
       <label class="ctl check tcheck"><input type="checkbox" id="t-top"> Top choices only</label>
       <button class="btn" id="t-clear" type="button">Clear</button>
+    </div>
     </div>
     <div class="tablewrap">
       <table data-source="ranked" data-row-key="id" aria-label="Ranked schools">
@@ -329,7 +372,7 @@ a{color:var(--sky)}
     <p class="note" data-draw="table-count"></p>
   </section>
 
-  <section class="card" id="private" data-embeddable>
+  <section class="card" id="private" data-embeddable data-collapse="private">
     <h2>Private schools</h2>
     <p class="sub">Private schools don't take California's state tests, so they can't be ranked with the others.</p>
     <div class="tablewrap">
@@ -348,6 +391,12 @@ a{color:var(--sky)}
 
   <p class="foot">Data: California Department of Education, CAASPP 2026 state test results and school directory, downloaded Dec 15, 2026. Private school tuition and grades were collected separately from each school and may change.</p>
 
+  <aside class="dpanel" id="deep-panel" aria-label="School deep dive" hidden>
+    <div class="dphead"><span class="dpt" data-draw="dp-title">Deep dive</span><button class="dpclose" type="button" aria-label="Close the deep dive card">×</button></div>
+    <div class="dpbody"><div class="deep" id="deep-dive" data-draw="top-detail"></div></div>
+  </aside>
+  <button class="fab" id="deep-fab" type="button" aria-controls="deep-panel" hidden><span class="fi" aria-hidden="true">◧</span><span data-draw="fab-label">Deep dive</span></button>
+
   <details class="card" id="how-to-read">
     <summary>How these numbers work</summary>
     <ul>
@@ -356,7 +405,7 @@ a{color:var(--sky)}
       <li><b>Lowest group</b>: the English-and-math score of the school's lowest-scoring race/ethnicity group, among groups with at least 11 students. A diverse school where this is high is doing well by everyone.</li>
       <li><b>Low-income</b>: the share of tested students the state counts as socioeconomically disadvantaged. Scores track family income closely, so compare schools with similar shares.</li>
       <li><b>Black representation</b>: the share of tested students who are Black, turned into a percentile among the schools here (100 = the highest Black share). <b>Black students’ results</b>: the share of Black students meeting the English and math standards in 2026, as a percentile among the 137 schools that report it. It uses grades 3–5 where the state publishes them; where those are hidden, it uses the school's all-grades total, which for K–8 schools also includes middle schoolers. Many of these are small groups (11–30 students), so treat them as a rough signal. Schools with fewer than 11 Black students tested show a dash and are ranked on the other three measures only.</li>
-      <li><b>Rank</b>: each school's percentile for Black representation, scores and diversity, blended using the three sliders. By default Black representation counts for 40%, and Black students’ results, overall scores and diversity 20% each.</li>
+      <li><b>Rank</b>: each school's percentile for Black representation, scores and diversity, blended using the four sliders. By default Black representation counts for 40%, and Black students’ results, overall scores and diversity 20% each.</li>
       <li>The state hides results for any group under 11 students, so some bars are blank. "Miles" is the straight-line distance to the nearest of the three city halls.</li>
       <li>Sources: California Department of Education, CAASPP 2026 research files and school directory. Private school tuition and grades were collected separately from each school and may change.</li>
     </ul>
@@ -428,7 +477,9 @@ window.SD = (() => {
     const keep = new Set(tableRows(rows).map((r) => r.id));
     return rows.filter((r) => (r.kind === 'Private' ? !numOn && !p.t_top && matches(r, p.q) : keep.has(r.id)));
   };
-  return { pct, color, P, visible, num, safeUrl, select, el, tableRows, has, chartRows, filtersOn };
+  // The selected school everywhere: the saved choice, or the top-ranked school shown.
+  const cur = (rows) => { const p = P(); const vis = visible(rows); return rows.find((r) => r.id === p.school) || vis.find((r) => r.kind !== 'Private') || vis[0] || rows[0]; };
+  return { pct, color, P, visible, num, safeUrl, select, el, tableRows, has, chartRows, filtersOn, cur };
 })();
 
 // Plain-language explanations shown on hover (or tap on a phone).
@@ -652,6 +703,19 @@ dash.draw('scatter', (box) => {
       .attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 4');
     svg.append('text').attr('x', W - m.r - 4).attr('y', m.t + 10).attr('text-anchor', 'end').attr('fill', 'var(--cds-text-secondary)').attr('font-size', 11).text('Higher scores, more Black students');
   }
+  // Frontier: schools that no other school beats on both share of Black students and scores.
+  const front = []; let best = -1;
+  rows.slice().sort((a, b) => (b.pct_black || 0) - (a.pct_black || 0) || b.academic - a.academic).forEach((r) => { if (r.academic > best) { front.push(r); best = r.academic; } });
+  const onFront = new Set(front.map((r) => r.id));
+  if (front.length > 1) {
+    const fx = (d) => x(Math.min(+d.pct_black || 0, 0.6));
+    const pts = front.slice().sort((a, b) => fx(a) - fx(b));
+    svg.append('path').attr('class', 'frontier').attr('d', d3.line().x(fx).y((d) => y(d.academic))(pts))
+      .attr('fill', 'none').attr('stroke', 'var(--sun, #ffd166)').attr('stroke-width', 2).attr('stroke-dasharray', '6 4').attr('opacity', 0.9);
+    const lead = pts[pts.length - 1];
+    svg.append('text').attr('x', fx(lead) - 8).attr('y', y(lead.academic) - 12).attr('text-anchor', 'end').attr('font-size', 11).attr('font-weight', 600)
+      .attr('fill', 'var(--sun, #ffd166)').attr('stroke', 'var(--color-panel)').attr('stroke-width', 3).attr('paint-order', 'stroke').text('Frontier');
+  }
   const sorted = rows.slice().sort((a, b) => (a.id === p.school) - (b.id === p.school) || (b.pct_black || 0) - (a.pct_black || 0));
   const tip = SD.el('div', { class: 'tip', hidden: '' });
   svg.append('g').selectAll('circle').data(sorted, (d) => d.id).join('circle')
@@ -662,6 +726,7 @@ dash.draw('scatter', (box) => {
     .on('pointerenter pointermove', (ev, d) => {
       tip.replaceChildren(SD.el('div', { class: 't' }, d.name), SD.el('div', { class: 'm' }, `${d.city} · ${d.kind}`),
         SD.el('div', {}, `${SD.pct(d.pct_black || 0)} Black students · Scores ${SD.pct(d.academic)} · Diversity ${d3.format('.2f')(d.diversity)} · Rank ${d.rank}`));
+      if (onFront.has(d.id)) tip.append(SD.el('div', { class: 'm' }, 'On the frontier: no school here has both more Black students and higher scores.'));
       tip.hidden = false;
       const [px, py] = d3.pointer(ev, box);
       tip.style.left = `${Math.min(px + 12, W - 250)}px`; tip.style.top = `${Math.max(py - 60, 0)}px`;
@@ -735,8 +800,7 @@ dash.draw('detail', (box) => {
   if (R.status === 'error') { box.replaceChildren(SD.el('p', { class: 'failed' }, 'The school data didn’t load.')); return; }
   if (R.status !== 'ok' || !R.data.length) { box.textContent = '—'; return; }
   const p = SD.P(); const E = SD.el;
-  const vis = SD.visible(R.data);
-  const s = R.data.find((r) => r.id === p.school) || vis.find((r) => r.kind !== 'Private') || vis[0] || R.data[0];
+  const s = SD.cur(R.data);
   const where = `id=${encodeURIComponent(s.id)}`;
   const mk = (tag, field, text, cls) => E(tag, { class: cls, 'data-source': 'ranked', 'data-field': field, 'data-where': where }, text);
   const head = E('div', { class: 'dhead' });
@@ -747,7 +811,7 @@ dash.draw('detail', (box) => {
   const url = SD.safeUrl(s.website);
   if (url) { meta.append(' · '); const a = E('a', { href: url, target: '_blank', rel: 'noopener' }, 'Website'); meta.append(a); }
   head.append(meta);
-  if (s.top) { const b = E('button', { class: 'btn dd', type: 'button' }, 'See the deep dive ↑'); b.addEventListener('click', () => { dash.setParams({ top: s.id }); setTimeout(() => document.getElementById('deep-dive')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); }); head.append(b); }
+  if (s.top) { const b = E('button', { class: 'btn dd', type: 'button' }, 'Open the deep dive'); b.addEventListener('click', () => window.SDPanel && window.SDPanel.open()); head.append(b); }
   const parts = [head];
   if (s.kind === 'Private') {
     const facts = E('div', { class: 'facts' });
@@ -846,7 +910,31 @@ window.TC = (() => {
     if (big) b.forEach((v, i) => { if (v != null) svg.append('text').attr('x', x(years[i])).attr('y', y(v) - 8).attr('text-anchor', 'middle').attr('font-size', 12).attr('font-weight', 600).attr('fill', 'var(--color-fg)').text(pct(v)); });
     return svg.node();
   };
-  return { pct, p1, series, first, flags, spark };
+  const basic = (r, nPub) => {
+    const E = SD.el; const out = [];
+    const head = E('div'); head.append(E('h3', {}, r.name));
+    const meta = E('div', { class: 'dmeta' });
+    meta.append(`${r.kind === 'Private' ? 'Private' : r.kind === 'Charter' ? 'Charter' : r.district} · ${r.city} · Grades ${r.grades || '—'}${r.rank ? ` · #${r.rank} of ${nPub} at your slider settings` : ''} · ${r.miles} mi from ${r.nearest} city hall`);
+    const url = SD.safeUrl(r.website); if (url && !/No Data/.test(url)) { meta.append(' · '); meta.append(E('a', { href: url, target: '_blank', rel: 'noopener' }, 'Website')); }
+    head.append(meta); out.push(head);
+    out.push(E('p', { class: 'nodeep' }, 'No deep dive yet for this school, so this is what the state data shows. Ask Claude to add it to your top choices for programs, logistics and how Black students fare there.'));
+    const dl = (pairs) => { const d = E('dl'); pairs.filter(([, v]) => v != null && v !== '').forEach(([k, v]) => d.append(E('dt', {}, k), E('dd', {}, v))); return d; };
+    const f = (v, fmt) => (v == null ? null : fmt(v));
+    const col = (title, kid) => { const d = E('div'); d.append(E('h4', {}, title), kid); return d; };
+    const grid = E('div', { class: 'dgrid2' });
+    if (r.kind === 'Private') {
+      grid.append(col('What we know', dl([['Tuition', f(r.tuition, d3.format('$,.0f'))], ['Grades', r.grades], ['Language program', r.language], ['Address', r.address]])));
+      grid.append(E('p', { class: 'note' }, 'Private schools don’t take California’s state tests, so there are no scores or student-group figures.'));
+    } else {
+      grid.append(col('Black students', dl([['Share of students', f(r.pct_black || 0, SD.pct)], ['Meeting English & math standards', r.score_black == null ? 'Too few tested to report' : SD.pct(r.score_black)]])));
+      grid.append(col('Test results, 2026', dl([['Average (English, math, science)', f(r.academic, SD.pct)], ['English', f(r.ela, SD.pct)], ['Math', f(r.math, SD.pct)], ['Science (grade 5)', f(r.science, SD.pct)], ['Lowest-scoring group', f(r.lowest_group, SD.pct)]])));
+      grid.append(col('Students', dl([['Diversity index', f(r.diversity, d3.format('.2f'))], ['Low-income', f(r.pct_low_income, SD.pct)], ['Largest group', r.largest_group], ['Tested (grades 3–5)', r.tested]])));
+      grid.append(col('Where', dl([['Address', r.address], ['District', r.district]])));
+    }
+    out.push(grid);
+    return out;
+  };
+  return { pct, p1, series, first, flags, spark, basic };
 })();
 
 dash.draw('top-table', (tb) => {
@@ -855,7 +943,7 @@ dash.draw('top-table', (tb) => {
   const E = SD.el; const p = SD.P();
   const byId = new Map(R.data.map((r) => [r.id, r]));
   const rows = T.data.map((t) => ({ t, r: byId.get(t.id) })).filter((x) => x.r).sort((a, b) => a.r.rank - b.r.rank);
-  const sel = p.top || (rows[0] && rows[0].t.id);
+  const sel = SD.cur(R.data).id; // highlights nothing when the selected school isn't a top choice
   tb.replaceChildren(...rows.map(({ t, r }) => {
     const st = t.state; const tr = E('tr', { class: t.id === sel ? 'sel' : null, tabindex: '0' });
     const name = E('td', { class: 'name' }); name.append(document.createTextNode(r.name)); name.append(E('div', { class: 'city' }, `${r.city} · ${r.kind}`));
@@ -871,10 +959,23 @@ dash.draw('top-table', (tb) => {
     const abs = E('td', { class: aflag ? 'flag' : null, 'data-tip': `Chronically absent in 2024–25: ${TC.p1(st.abs_black)} of Black students, ${TC.p1(st.abs_all)} of all students.` }, `${TC.p1(st.abs_black)} / ${TC.p1(st.abs_all)}`);
     tr.append(E('td', { 'data-tip': SDT.cell('rank', r, null, R.data.filter((x) => x.kind !== 'Private').length) }, String(r.rank)), name,
       E('td', { 'data-tip': SDT.cell('pct_black', r) }, SD.pct(r.pct_black || 0)), trend, teach, susp, abs, E('td', {}, t.hours || 'Ask'));
-    const go = () => dash.setParams({ top: t.id });
+    const go = () => SD.select(t.id);
     tr.addEventListener('click', go); tr.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') go(); });
     return tr;
   }));
+});
+
+dash.draw('dp-title', (e) => {
+  const R = dash.data('ranked'); const T = dash.data('top');
+  if (R.status !== 'ok') { e.textContent = 'Deep dive'; return; }
+  const r = SD.cur(R.data); const isTop = T.status === 'ok' && T.data.some((t) => t.id === r.id);
+  e.textContent = isTop ? 'Deep dive' : 'School overview · no deep dive yet';
+});
+dash.draw('fab-label', (e) => {
+  const R = dash.data('ranked'); const T = dash.data('top');
+  if (R.status !== 'ok') { e.textContent = 'Deep dive'; return; }
+  const r = SD.cur(R.data); const t = T.status === 'ok' && T.data.find((x) => x.id === r.id);
+  e.textContent = `${t ? 'Deep dive' : 'Overview'}: ${t ? t.short : r.name}`;
 });
 
 dash.draw('top-detail', (box) => {
@@ -882,9 +983,11 @@ dash.draw('top-detail', (box) => {
   if (R.status !== 'ok' || T.status !== 'ok' || !T.data.length) { box.replaceChildren(); return; }
   const E = SD.el; const p = SD.P();
   const byId = new Map(R.data.map((r) => [r.id, r]));
-  const ordered = T.data.filter((t) => byId.has(t.id)).sort((a, b) => byId.get(a.id).rank - byId.get(b.id).rank);
-  const t = ordered.find((x) => x.id === p.top) || ordered[0]; const r = byId.get(t.id); const st = t.state;
+  const ordered = T.data.filter((t) => byId.has(t.id));
+  const r = SD.cur(R.data); const t = ordered.find((x) => x.id === r.id);
   const nPub = R.data.filter((x) => x.kind !== 'Private').length;
+  if (!t) { box.replaceChildren(...TC.basic(r, nPub)); return; }
+  const st = t.state;
   const head = E('div'); head.append(E('h3', {}, r.name));
   const meta = E('div', { class: 'dmeta' });
   meta.append(`${r.kind === 'Charter' ? 'Charter' : r.district} · ${r.city} · Grades ${r.grades} · #${r.rank} of ${nPub} at your slider settings · ${r.miles} mi from ${r.nearest} city hall`);
@@ -984,14 +1087,85 @@ dash.draw('private', (tb) => {
   }));
 });
 
+// One-line summaries shown when a filter panel is collapsed
+dash.draw('filters-summary', (e) => {
+  const p = SD.P(); const t = (+p.w_blk) + (+p.w_bsc) + (+p.w_sc) + (+p.w_div) || 1; const w = (k) => `${Math.round(100 * (+p[k]) / t)}%`;
+  const area = p.area === 'all' ? 'All three cities' : `Closest to ${p.area}`;
+  const kind = { all: 'All types', Public: 'District public', Charter: 'Charter', Private: 'Private' }[p.kind] || p.kind;
+  e.textContent = `${area} · ${kind} · Rank: Black representation ${w('w_blk')}, Black students’ results ${w('w_bsc')}, scores ${w('w_sc')}, diversity ${w('w_div')}`;
+});
+dash.draw('tfilters-summary', (e) => {
+  const p = SD.P(); const bits = [];
+  if ((p.q || '').trim()) bits.push(`Search “${p.q.trim()}”`);
+  if (p.kind !== 'all') bits.push({ Public: 'District public', Charter: 'Charter', Private: 'Private' }[p.kind] || p.kind);
+  if (SD.has(p.t_blk)) bits.push(`Black students ≥ ${p.t_blk}%`);
+  if (SD.has(p.t_bsc)) bits.push(`Black students’ scores ≥ ${p.t_bsc}%`);
+  if (SD.has(p.t_sc)) bits.push(`Scores ≥ ${p.t_sc}%`);
+  if (SD.has(p.t_div)) bits.push(`Diversity ≥ ${p.t_div}`);
+  if (p.t_top) bits.push('Top choices only');
+  e.textContent = bits.length ? bits.join(' · ') : 'No search or filters';
+});
+
+// Collapsible sections; open/closed state is remembered in this browser
+(() => {
+  const KEY = 'sd.collapsed.v1';
+  let st = {}; try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { st = {}; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* storage unavailable */ } };
+  document.querySelectorAll('[data-collapse]').forEach((sec) => {
+    const key = sec.dataset.collapse;
+    const head = sec.querySelector(':scope > .chead') || sec.querySelector(':scope > h2');
+    if (!head) return;
+    const label = (head.textContent || '').trim();
+    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'ctog'; btn.textContent = '▾';
+    head.append(btn);
+    const apply = () => {
+      const c = !!st[key]; sec.classList.toggle('collapsed', c);
+      btn.setAttribute('aria-expanded', String(!c)); btn.setAttribute('aria-label', `${c ? 'Expand' : 'Collapse'} ${label}`);
+    };
+    const toggle = (ev) => { if (ev.target.closest('a, input, select')) return; st[key] = !st[key]; save(); apply(); dash.setParams({}); };
+    head.addEventListener('click', toggle);
+    apply();
+  });
+  document.querySelectorAll('details#how-to-read').forEach((d) => {
+    if (st['how-to-read'] === false) d.open = true; else if (st['how-to-read'] === true) d.open = false;
+    d.addEventListener('toggle', () => { st['how-to-read'] = !d.open; save(); });
+  });
+})();
+
+// The floating deep-dive card and its button
+(() => {
+  const KEY = 'sd.panel.v1';
+  const panel = document.getElementById('deep-panel'); const fab = document.getElementById('deep-fab');
+  if (!panel || !fab) return;
+  const closeBtn = panel.querySelector('.dpclose');
+  // Starts open on wide screens and as the floating button on phones, then remembers your choice.
+  let open = window.innerWidth >= 1100; try { const v = localStorage.getItem(KEY); if (v) open = v === 'open'; } catch (e) { /* storage unavailable */ }
+  const apply = (focus) => {
+    panel.hidden = !open; fab.hidden = open; document.body.classList.toggle('dp-open', open);
+    try { localStorage.setItem(KEY, open ? 'open' : 'closed'); } catch (e) { /* storage unavailable */ }
+    if (focus) (open ? closeBtn : fab).focus();
+  };
+  closeBtn.addEventListener('click', () => { open = false; apply(true); });
+  fab.addEventListener('click', () => { open = true; apply(true); });
+  panel.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { open = false; apply(true); } });
+  window.SDPanel = { open: () => { open = true; apply(true); }, close: () => { open = false; apply(true); } };
+  apply(false);
+})();
+
+// Keep one selected school across every view, starting from the top-ranked school.
+(() => {
+  let done = false;
+  dash.onData(() => {
+    if (done) return; const R = dash.data('ranked'); if (R.status !== 'ok') return; done = true;
+    const p = SD.P(); if (!p.school || !R.data.some((r) => r.id === p.school)) dash.setParams({ school: SD.cur(R.data).id });
+  });
+})();
+
 // Selecting a school scrolls its card into view on small screens
 (() => {
   let last = SD.P().school;
   dash.onData(() => {
     const now = SD.P().school;
-    if (now && now !== last && window.innerWidth < 900) {
-      document.querySelectorAll('#school-detail').forEach((e) => e.scrollIntoView({ behavior: 'smooth', block: 'start' }));
-    }
     last = now;
   });
 })();
