@@ -1299,5 +1299,77 @@
    "abs_all": 20.6
   },
   "checked": "2026-12-18"
+ },
+ {
+  "id": "38684786112601",
+  "short": "Creative Arts Charter",
+  "headline": "Small K-8 arts charter in the Western Addition where dance, music, theater and visual arts are part of the weekly timetable.",
+  "unique": [
+   "Arts-integrated, project-based teaching, with dedicated art, music and dance studios.",
+   "Guest artists and partners include Alonzo King LINES Ballet, Berkeley Rep, SFJAZZ and SFMOMA.",
+   "Middle schoolers commit to one art form for the year (Artist Collective).",
+   "A city charter with its own lottery, separate from the SFUSD application."
+  ],
+  "programs": {
+   "Art": "Visual arts weekly from kindergarten.",
+   "Music": "Singing and percussion early on, then strings, winds, jazz and rock instruments.",
+   "Dance": "Weekly workshops in jazz, hip-hop, ballet and creative movement, with a spring performance.",
+   "Theater": "One of the arts choices from grade 5.",
+   "Movement & sports": "After-school sports for grades 5-8 (volleyball, tennis, basketball, futsal, track, table tennis)."
+  },
+  "hours": "About 8:40 am to 2:20 pm (K) or 3:20 pm (grades 1-5); early release Tuesdays. Confirm with the school.",
+  "care": "On site until 6 pm; fee-based, with financial aid. K-Club covers kindergartners after their earlier dismissal.",
+  "black_support": [
+   "An older version of the school's staff page listed a Director of African American Achievement Initiative; the version checked now doesn't. Ask whether the role still exists."
+  ],
+  "getting_in": "Apply to the school's own lottery, not on the SFUSD form (you can do both). For fall 2027: apply by February 1, 2027; lottery March 3. Waitlists don't roll over, so reapply each year. Schedule a tour. The school’s site mentions TK-5, but the state counted no TK students there in 2025–26; ask whether TK is offered.",
+  "feeder": "Its own grades 6-8, then high school through SFUSD.",
+  "principal": "Fernando Aguilar (director)",
+  "watch": "Black students' results are low: about 12% met English and math standards in 2026 (33 tested). Ask what the school is doing about it. Trend note: 2025 figures come from GreatSchools' copy of state data (average of English and math); 2023-24 and the all-student 2026 figure are missing.",
+  "sources": [
+   {
+    "t": "Arts program",
+    "u": "https://www.creativeartscharter.org/apps/pages/index.jsp?uREC_ID=4377737&type=d"
+   },
+   {
+    "t": "How to apply",
+    "u": "https://www.creativeartscharter.org/apps/pages/index.jsp?uREC_ID=4390237&type=d&pREC_ID=2478266"
+   },
+   {
+    "t": "After school",
+    "u": "https://www.creativeartscharter.org/apps/pages/index.jsp?uREC_ID=4377735&type=d&pREC_ID=2581232"
+   },
+   {
+    "t": "Athletics",
+    "u": "https://www.creativeartscharter.org/apps/pages/index.jsp?uREC_ID=4377736&type=d&pREC_ID=2581233"
+   },
+   {
+    "t": "Staff page (older)",
+    "u": "https://creativeartscharter.org/staff-directory/"
+   },
+   {
+    "t": "GreatSchools (2025 results)",
+    "u": "https://www.greatschools.org/california/san-francisco/6355-Creative-Arts-Charter-School/"
+   }
+  ],
+  "state": {
+   "trend": {
+    "2025": {
+     "all": 0.49,
+     "black": 0.135
+    },
+    "2026": {
+     "black": 0.1194,
+     "black_n": 33
+    }
+   },
+   "teachers": 23,
+   "black_teachers": 3,
+   "susp_black": 7.8,
+   "susp_all": 6.8,
+   "abs_black": 35.3,
+   "abs_all": 24.3
+  },
+  "checked": "2026-12-27"
  }
 ]
