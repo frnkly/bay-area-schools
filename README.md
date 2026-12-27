@@ -19,8 +19,8 @@ The page is one self-contained file (`index.html`) with the data and charting li
 
 The state hides results for any group of fewer than 11 students, so some schools have no figure for Black students' results. Those schools are ranked on the other three measures only.
 
-## Top choices
+## Deep dives
 
-The dashboard includes deep dives on the family's top choices: programs (art, music, dance, sports, language, outdoor), what makes each school unique, daily logistics and before/after care, how to get in, and how Black students fare (share of Black teachers, suspension and chronic-absence rates for Black students vs. all students, and Black students' test results for 2023–2026).
+The dashboard includes deep dives on selected schools: programs (art, music, dance, sports, language, outdoor), what makes each school unique, daily logistics and before/after care, how to get in, and how Black students fare (share of Black teachers, suspension and chronic-absence rates for Black students vs. all students, and Black students' test results for 2023–2026).
 
 The hand-researched details live in `top-choices.json`, which is built into `index.html`. Each school lists its sources and the date its facts were checked.
