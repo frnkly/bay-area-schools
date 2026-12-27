@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Elementary schools near SF, Oakland & Berkeley</title>
 <meta name="claude:search" content="An interactive comparison of public, charter and private elementary schools within 10 miles of San Francisco, Oakland and Berkeley. Readers filter by area, school type and a shortlist, drag a slider to weigh 2026 state test scores against student diversity, and tap schools on a scatter chart, map or ranked table to see scores by subject and student group. It looks like a deep-navy data atlas with sky-blue and pink dots, similar to a school finder or education report card.">
@@ -816,7 +817,7 @@ dash.draw('detail', (box) => {
   const meta = E('div', { class: 'm' });
   meta.append(`${s.kind === 'Private' ? 'Private' : s.district} · ${s.address} · Grades ${s.grades || '—'} · ${s.miles} mi from ${s.nearest} city hall`);
   const url = SD.safeUrl(s.website);
-  if (url) { meta.append(' · '); const a = E('a', { href: url, target: '_blank', rel: 'noopener' }, 'Website'); meta.append(a); }
+  if (url) { meta.append(' · '); const a = E('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, 'Website'); meta.append(a); }
   head.append(meta);
   if (s.top) { const b = E('button', { class: 'btn dd', type: 'button' }, 'Open the deep dive'); b.addEventListener('click', () => window.SDPanel && window.SDPanel.open()); head.append(b); }
   const parts = [head];
@@ -922,7 +923,7 @@ window.TC = (() => {
     const head = E('div');
     const meta = E('div', { class: 'dmeta' });
     meta.append(`${r.kind === 'Private' ? 'Private' : r.kind === 'Charter' ? 'Charter' : r.district} · ${r.city} · Grades ${r.grades || '—'}${r.rank ? ` · #${r.rank} of ${nPub} at your slider settings` : ''} · ${r.miles} mi from ${r.nearest} city hall`);
-    const url = SD.safeUrl(r.website); if (url && !/No Data/.test(url)) { meta.append(' · '); meta.append(E('a', { href: url, target: '_blank', rel: 'noopener' }, 'Website')); }
+    const url = SD.safeUrl(r.website); if (url && !/No Data/.test(url)) { meta.append(' · '); meta.append(E('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, 'Website')); }
     head.append(meta); out.push(head);
     out.push(E('p', { class: 'nodeep' }, 'No deep dive yet for this school, so this is what the state data shows. Ask Claude to add it to your top choices for programs, logistics and how Black students fare there.'));
     const dl = (pairs) => { const d = E('dl'); pairs.filter(([, v]) => v != null && v !== '').forEach(([k, v]) => d.append(E('dt', {}, k), E('dd', {}, v))); return d; };
@@ -999,7 +1000,7 @@ dash.draw('top-detail', (box) => {
   const head = E('div');
   const meta = E('div', { class: 'dmeta' });
   meta.append(`${r.kind === 'Charter' ? 'Charter' : r.district} · ${r.city} · Grades ${r.grades} · #${r.rank} of ${nPub} at your slider settings · ${r.miles} mi from ${r.nearest} city hall`);
-  const url = SD.safeUrl(r.website); if (url && !/No Data/.test(url)) { meta.append(' · '); meta.append(E('a', { href: url, target: '_blank', rel: 'noopener' }, 'Website')); }
+  const url = SD.safeUrl(r.website); if (url && !/No Data/.test(url)) { meta.append(' · '); meta.append(E('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, 'Website')); }
   head.append(meta, E('p', { class: 'headline' }, t.headline));
   const col = (title, ...kids) => { const d = E('div'); d.append(E('h4', {}, title), ...kids); return d; };
   const ul = (items, cls) => { const u = E('ul', { class: cls }); items.forEach((i) => u.append(E('li', {}, i))); return u; };
@@ -1026,7 +1027,7 @@ dash.draw('top-detail', (box) => {
   if (w.length) grid.append(col('Worth asking about', ul(w, 'watch')));
   const srcs = E('div', { class: 'srcs' });
   srcs.append(`Facts checked ${d3.timeFormat('%b %-d, %Y')(new Date(t.checked + 'T12:00:00'))}. State figures: California Department of Education (2025–26 staff, 2024–25 suspension and absence, 2023–2026 test results). Sources: `);
-  (t.sources || []).forEach((s) => { const u = SD.safeUrl(s.u); if (u) srcs.append(E('a', { href: u, target: '_blank', rel: 'noopener' }, s.t)); });
+  (t.sources || []).forEach((s) => { const u = SD.safeUrl(s.u); if (u) srcs.append(E('a', { href: u, target: '_blank', rel: 'noopener noreferrer' }, s.t)); });
   box.replaceChildren(head, grid, srcs);
 });
 
